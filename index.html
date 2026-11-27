@@ -109,7 +109,7 @@ var SND=(function(){var c=null,on=true;try{on=localStorage.getItem('smart_snd')!
 function ac(){if(!c){try{c=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(c&&c.state==='suspended'){try{c.resume()}catch(e){}}return c}
 function tone(f,d,v,t0,ty){var x=ac();if(!x)return;try{var o=x.createOscillator(),g=x.createGain(),t=x.currentTime+(t0||0);o.type=ty||'sine';o.frequency.value=f;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v,t+0.006);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(x.destination);o.start(t);o.stop(t+d+0.03)}catch(e){}}
 return{tap:function(){if(on)tone(640,0.055,0.06)},ok:function(){if(on){tone(660,0.12,0.07);tone(990,0.2,0.07,0.1)}},get on(){return on},set:function(v){on=!!v;try{localStorage.setItem('smart_snd',on?'1':'0')}catch(e){}}}})();
-var SNDOK={addEntry:1,startShift:1,endShift:1,ownerEditEntry:1,ownerDeleteEntries:1,ownerAdd:1,ownerSaveStaff:1,ownerDelStaff:1};
+var SNDOK={supPayAdd:1,supPayEdit:1,supPayDel:1,addEntry:1,startShift:1,endShift:1,ownerEditEntry:1,ownerDeleteEntries:1,ownerAdd:1,ownerSaveStaff:1,ownerDelStaff:1};
 document.addEventListener('pointerdown',function(e){var b=e.target&&e.target.closest?e.target.closest('button'):null;if(b&&!b.disabled&&b.id!=='snd')SND.tap()},true);
 var API='https://script.google.com/macros/s/AKfycbzw5nAqZLjD8PFOWXJi_hTlyonfVZZT_RMucqAdhcC1i00V5gUqDRqL7qQ8twNAvLkX/exec';
 function run(fn,args,ok,fail){
@@ -212,20 +212,28 @@ if($('eL').value===''){$('eE').textContent='اكتب التسليم';return}
 var sv=$('eS').value;if(sv=='__o'){sv=$('eSo').value.trim();if(!sv){$('eE').textContent='اكتب اسم المورد';return}}
 $('eB').disabled=true;$('eE').textContent='جاري الحفظ...';
 run('ownerEditEntry',[U.n,U.p,x.row,x.t,x.emp,{dev:$('eD').value,flt:f,part:$('eP').value,sup:sv,del:$('eL').value,pay:$('eY').value}],function(r){$('eB').disabled=false;if(!r||!r.ok){$('eE').textContent=(r&&r.msg)||'حصلت مشكلة';return}allEnt()},function(){$('eB').disabled=false;$('eE').textContent='مشكلة في الاتصال'})}
-var SR=[],ST=[];
+var SR=[],ST=[],SP=[],SPC=[];
 function tdy(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 function supMode(){var m=$('sMode').value;$('sD').parentNode.style.display=m=='d'?'flex':'none';$('sM').style.display=m=='m'?'block':'none';supDraw()}
 function inR(t){t=String(t);var m=$('sMode').value;return m=='a'||(m=='d'?t.slice(0,10)==$('sD').value:t.slice(0,7)==$('sM').value)}
 function supAcc(){$('sList').innerHTML='';$('sTot').textContent='';$('e9').textContent='جاري التحميل...';go('s9');
 run('ownerSuppliers',[U.n,U.p],function(r){if(!r.ok){$('e9').textContent='حصلت مشكلة';return}
-SR=r.rows;ST=r.st||[];var ms={};SR.forEach(function(x){ms[String(x.t).slice(0,7)]=1});
+SR=r.rows;ST=r.st||[];SP=r.pays||[];var ms={};SR.forEach(function(x){ms[String(x.t).slice(0,7)]=1});
 ST.forEach(function(s){(s.rows||[]).forEach(function(x){ms[x.t.slice(0,7)]=1})});
 ms[tdy().slice(0,7)]=1;
 $('sM').innerHTML=Object.keys(ms).sort().reverse().map(function(m){return '<option value="'+m+'">'+m+'</option>'}).join('');
 $('sMode').value='d';$('sD').value=tdy();supMode()},function(){$('e9').textContent='مشكلة في الاتصال'})}
 function supDraw(){var g={},cards=[],warn=[],tot=0,all=$('sMode').value=='a',LN='<div class="nums" style="border-bottom:1px solid var(--line);padding:6px 0">';
 SR.forEach(function(x){if(!inR(x.t))return;var k=x.sup||'بدون مورد',v=parseFloat(x.part)||0;(g[k]=g[k]||{s:0,r:[]});g[k].s+=v;g[k].r.push(LN+esc(x.dev)+' - '+esc(x.flt)+'<br>'+fd(x.t)+' · '+esc(x.br)+' · '+esc(x.part===''?'-':x.part)+'</div>')});
-Object.keys(g).forEach(function(k){cards.push({k:k,s:g[k].s,sub:g[k].r.length+' قطعة - اضغط للتفاصيل',det:g[k].r})});
+var tb={},tp={};SR.forEach(function(x){var k=x.sup||'بدون مورد';tb[k]=(tb[k]||0)+(parseFloat(x.part)||0)});
+SP.forEach(function(p){tp[p.sup]=(tp[p.sup]||0)+(parseFloat(p.amt)||0)});
+SP.forEach(function(p){if(inR(p.t.slice(0,10))&&!g[p.sup])g[p.sup]={s:0,r:[]}});
+SPC=[];
+Object.keys(g).forEach(function(k){var ci=SPC.length;SPC.push(k);var bal=(tb[k]||0)-(tp[k]||0);
+var det=[LN+'<b>المتبقي: '+bal+'</b> (مشتريات '+(tb[k]||0)+' - مدفوع '+(tp[k]||0)+')<div style="margin-top:8px"><button class="ghost" style="width:auto;padding:8px 12px;margin:4px 2px;font-size:15px;display:inline-block" onclick="spPay('+ci+',0)">دفعت جزء</button> <button class="ghost" style="width:auto;padding:8px 12px;margin:4px 2px;font-size:15px;display:inline-block" onclick="spPay('+ci+',1)">دفعت الكل ('+bal+')</button></div></div>'];
+SP.forEach(function(p){if(p.sup!==k)return;det.push(LN+'دفعة: <b>'+p.amt+'</b>'+(p.note?' - '+esc(p.note):'')+'<br>'+esc(p.t)+' <button class="ghost" style="width:auto;padding:8px 12px;margin:4px 2px;font-size:15px;display:inline-block" onclick="spEd(\''+p.id+'\','+p.amt+')">تعديل</button> <button class="ghost" style="width:auto;padding:8px 12px;margin:4px 2px;font-size:15px;display:inline-block" id="sd'+p.id+'" onclick="spDel(\''+p.id+'\')">مسح</button></div>')});
+g[k].r.forEach(function(h){det.push(h)});
+cards.push({k:k,s:g[k].s,sub:g[k].r.length+' قطعة · المتبقي '+bal,det:det})});
 ST.forEach(function(s){if(!s.ok){warn.push('كشف '+s.name+': تعذر التحميل، المعروض من التسجيلات');return}
 var sp=0,pd=0,n=0,det=[];if(all&&s.open)det.push(LN+'رصيد مرحل: '+s.open+'</div>');
 s.rows.forEach(function(x){if(!inR(x.t))return;n++;if(x.k=='b')sp+=x.amt;else if(x.k=='r')sp-=x.amt;else pd+=x.amt;
@@ -236,6 +244,16 @@ cards.sort(function(a,b){return b.s-a.s});cards.forEach(function(c){tot+=c.s});
 $('e9').textContent=warn.join(' | ');
 $('sTot').textContent=cards.length?'الإجمالي: '+tot:'';
 $('sList').innerHTML=cards.length?cards.map(function(c){return '<div class="item" onclick="var d=this.nextSibling;d.style.display=d.style.display==\'block\'?\'none\':\'block\'"><div class="top"><span>'+esc(c.k)+'</span><span class="dt">'+c.s+'</span></div><div class="nums">'+c.sub+'</div></div><div style="display:none;margin:0 8px 10px">'+c.det.join('')+'</div>'}).join(''):'<div class="nums" style="text-align:center">مفيش تسجيلات في الفترة دي</div>'}
+
+function supReload(){run('ownerSuppliers',[U.n,U.p],function(r){if(r&&r.ok){SR=r.rows;ST=r.st||[];SP=r.pays||[];supDraw()}else alert('حصلت مشكلة')},function(){alert('مشكلة في الاتصال')})}
+function spBal(k){var b=0;SR.forEach(function(x){if((x.sup||'بدون مورد')===k)b+=parseFloat(x.part)||0});SP.forEach(function(p){if(p.sup===k)b-=parseFloat(p.amt)||0});return b}
+function spPay(ci,all){var k=SPC[ci],b=spBal(k),a=all?b:prompt('المبلغ اللي دفعته لـ '+k+' (المتبقي '+b+')');if(a===null||a==='')return;a=parseFloat(a);if(!(a>0)){alert('اكتب رقم صحيح');return}
+if(all&&!confirm('تسجيل دفع '+a+' لـ '+k+'؟'))return;var n=all?'دفع كلي':'';
+run('supPayAdd',[U.n,U.p,k,a,n],function(r){if(r&&r.ok)supReload();else alert('حصلت مشكلة')},function(){alert('مشكلة في الاتصال')})}
+function spEd(id,old){var a=prompt('المبلغ الجديد',old);if(a===null||a==='')return;a=parseFloat(a);if(!(a>0)){alert('اكتب رقم صحيح');return}
+run('supPayEdit',[U.n,U.p,id,a,''],function(r){if(r&&r.ok)supReload();else alert('حصلت مشكلة')},function(){alert('مشكلة في الاتصال')})}
+var SPD=null;function spDel(id){var b=$('sd'+id);if(SPD!==id){SPD=id;b.textContent='اضغط تاني للتأكيد';return}SPD=null;
+run('supPayDel',[U.n,U.p,id],function(r){if(r&&r.ok)supReload();else alert('حصلت مشكلة')},function(){alert('مشكلة في الاتصال')})}
 var PM=null,PSEQ=0,PTM=null,PNOTE='';
 function pn(s){return String(s).toLowerCase().replace(/\s+/g,' ').trim()}
 function partsOpen(){$('pq').value='';$('pList').innerHTML='';$('pCnt').textContent='';$('pNote').textContent=PNOTE;$('pNote').style.display=PNOTE?'block':'none';go('s10');
