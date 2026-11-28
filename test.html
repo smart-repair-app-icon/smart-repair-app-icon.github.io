@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261128v">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261128w">
 <script>(function(){try{var m=document.querySelector('meta[name=build]').content;fetch(location.pathname+'?c='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="build" content="([^"]+)"/);if(x&&x[1]!==m&&sessionStorage.getItem('smart_rl')!==x[1]){sessionStorage.setItem('smart_rl',x[1]);location.replace(location.pathname+'?v='+x[1])}}).catch(function(){})}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>SMART</title>
@@ -307,7 +307,7 @@ function partsOpen(){$('pq').value='';$('pList').innerHTML='';$('pCnt').textCont
 if(PM){$('pT').value='';$('pB').value='';partsDraw(1);return}
 $('e10').textContent='جاري التحميل...';
 run('partsMeta',[U.n,U.p],function(r){if(!r||!r.ok){$('e10').textContent='حصلت مشكلة';return}PM=r;$('e10').textContent='';pFill();partsDraw(1)},function(){$('e10').textContent='مشكلة في الاتصال'})}
-function pFill(){function o(m,all){return '<option value="">'+all+'</option>'+Object.keys(m).sort(function(a,b){return m[b]-m[a]}).map(function(k){return '<option value="'+esc(k)+'">'+esc(k)+'</option>'}).join('')}
+function pFill(){function o(m,all){return '<option value="">'+all+'</option>'+Object.keys(m).filter(function(k){return !/رفايع/.test(k)}).sort(function(a,b){return m[b]-m[a]}).map(function(k){return '<option value="'+esc(k)+'">'+esc(k)+'</option>'}).join('')}
 $('pT').innerHTML=o(PM.t,'كل الأنواع');$('pB').innerHTML=o(PM.b,'كل الماركات')}
 function pStrip(n,ty,br){var t=String(n);[ty,br].forEach(function(w){if(w&&t.toLowerCase().indexOf(w.toLowerCase())==0)t=t.slice(w.length).trim()});return t||String(n)}
 function partsDraw(now){clearTimeout(PTM);if(!PM)return;var q=$('pq').value,ty=$('pT').value,br=$('pB').value;
