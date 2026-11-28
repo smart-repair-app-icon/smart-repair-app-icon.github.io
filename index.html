@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261129a">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261129b">
 <script>(function(){try{var m=document.querySelector('meta[name=build]').content;fetch(location.pathname+'?c='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="build" content="([^"]+)"/);if(x&&x[1]!==m&&sessionStorage.getItem('smart_rl')!==x[1]){sessionStorage.setItem('smart_rl',x[1]);location.replace(location.pathname+'?v='+x[1])}}).catch(function(){})}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>SMART</title>
@@ -131,7 +131,7 @@ U.n=n;U.p=p;rmSave2(n,p);SUPS=mergeSups(r.suppliers||[]);$('hello').textContent=
 $('brs').innerHTML='';
 r.branches.forEach(function(b){var x=document.createElement('button');x.className='branch';x.textContent=b;x.onclick=function(){pick(b)};$('brs').appendChild(x)});
 $('ownBtn').style.display=r.isOwner?'block':'none';$('allBtn').style.display=r.isOwner?'block':'none';$('supBtn').style.display=r.isOwner?'block':'none';$('mineBtn').style.display=r.isOwner?'none':'';Array.prototype.forEach.call(document.querySelectorAll('button[onclick^="sal("]'),function(b){b.style.display=r.isOwner?'none':''});var ob=$('ownerBtn');ob.style.display=r.ownerUrl?'block':'none';ob.onclick=function(){var w=window.open(r.ownerUrl,'_blank');if(!w){try{window.top.location.href=r.ownerUrl}catch(e){location.href=r.ownerUrl}}};
-U.own=!!r.isOwner;go('s2');if(r.isOwner)apStart();else apStop();
+U.own=!!r.isOwner;go('s2');if(r.isOwner)apStart();else apStop();if(r.isOwner&&location.hash=='#appr')setTimeout(function(){apprOpen()},400);
 },function(m){$('b1').disabled=false;$('e1').textContent='مشكلة في الاتصال، جرب تاني'});
 }
 function pick(b){
