@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261128y">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261128zz">
 <script>(function(){try{var m=document.querySelector('meta[name=build]').content;fetch(location.pathname+'?c='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="build" content="([^"]+)"/);if(x&&x[1]!==m&&sessionStorage.getItem('smart_rl')!==x[1]){sessionStorage.setItem('smart_rl',x[1]);location.replace(location.pathname+'?v='+x[1])}}).catch(function(){})}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>SMART</title>
@@ -24,6 +24,7 @@ body::before{content:'';position:fixed;left:-25%;top:-25%;width:150%;height:150%
 <div id="brs"></div>
 <button id="partsBtn" class="branch" onclick="partsOpen()">قطع غيار</button><button id="compatBtn" class="branch" onclick="compatOpen()">التوافقات</button>
 <button id="ownerBtn" class="branch" style="display:none;border-color:var(--y);color:var(--y)">فتح شيت الحسابات (المالك)</button>
+<button id="apprBtn" class="branch" style="display:none;border-color:#35c76a;color:#35c76a" onclick="apprOpen()">اعتماد الحضور <span id="apprBadge" style="display:none;background:#ff3b30;color:#fff;border-radius:12px;padding:2px 9px;font-size:14px;margin-right:6px"></span></button>
 <button id="ownBtn" class="branch" style="display:none;border-color:var(--y);color:var(--y)" onclick="openOwner()">لوحة المالك</button>
 <button id="supBtn" class="branch" style="display:none;border-color:var(--y);color:var(--y)" onclick="supAcc()">حساب الموردين</button>
 <button class="ghost" style="color:#ff5a4d;border-color:#ff5a4d;background:rgba(255,90,77,.12)" onclick="logout()">خروج</button>
@@ -73,6 +74,7 @@ body::before{content:'';position:fixed;left:-25%;top:-25%;width:150%;height:150%
 <div id="s9" class="screen"><div class="row" style="color:var(--m)">حساب الموردين</div><select id="sMode" onchange="supMode()" style="width:100%;padding:12px;margin:8px 0;border-radius:12px;background:var(--card);color:var(--t);border:1px solid var(--line);font-size:16px"><option value="d">يوم</option><option value="m">شهر</option><option value="a">الكل</option></select><input type="date" id="sD" onchange="supDraw()" style="width:100%;padding:12px;margin:8px 0;border-radius:12px;background:var(--card);color:var(--t);border:1px solid var(--line);font-size:16px"><select id="sM" onchange="supDraw()" style="width:100%;padding:12px;margin:8px 0;border-radius:12px;background:var(--card);color:var(--t);border:1px solid var(--line);font-size:16px;display:none"></select><div class="cnt" id="sTot"></div><div id="sList"></div><div class="err" id="e9"></div></div>
 <div id="s10" class="screen"><div class="row" style="color:var(--m)">قطع غيار - سعر الجملة</div><div id="pNote" class="cnt" style="display:none"></div><div style="display:flex;gap:8px;direction:rtl"><select id="pT" onchange="partsDraw()" style="flex:1;min-width:0;width:50%;padding:12px;border-radius:12px;background:var(--card);color:var(--t);border:1px solid var(--line);font-size:16px"></select><select id="pB" onchange="partsDraw()" style="flex:1;min-width:0;width:50%;padding:12px;border-radius:12px;background:var(--card);color:var(--t);border:1px solid var(--line);font-size:16px"></select></div><input id="pq" style="margin-top:10px" placeholder="اكتب الموديل مثلا A13 او iphone 14" oninput="partsDraw()" autocomplete="off"><div class="cnt" id="pCnt"></div><div id="pList"></div><div class="err" id="e10"></div></div>
 <div id="s11" class="screen"><div class="row" style="color:var(--m)">التوافقات</div><div class="c3"><div><label>شركة</label><div class="cb"><input id="cbr" readonly autocomplete="off" onclick="cOpen('b')"><span class="chv" onclick="cOpen('b')">▾</span><div id="cbrBox" class="sug sb"></div></div></div><div><label>موديل</label><div class="cb"><input id="cmo" autocomplete="off" oninput="cOpen('m')" onfocus="cOpen('m')"><span class="chv" onclick="cOpen('m')">▾</span><div id="cmoBox" class="sug sm"></div></div></div><div><label>قطعة</label><div class="cb"><input id="cpt" readonly autocomplete="off" onclick="cOpen('p')"><span class="chv" onclick="cOpen('p')">▾</span><div id="cptBox" class="sug sp"></div></div></div></div><div class="cnt" id="cCnt"></div><div id="cList"></div><div class="err" id="e11"></div></div>
+<div id="s12" class="screen"><div class="row" style="color:var(--m)">اعتماد الحضور والانصراف</div><div class="cnt" id="apCnt"></div><div id="apList"></div><div class="err" id="e12"></div></div>
 <div id="s4" class="screen">
 <label>اختار اليوم</label><input id="day" type="date" onchange="mine()">
 <div id="list"></div>
@@ -105,14 +107,14 @@ function supTg(){var b=$('supBox');if(b.style.display=='block')b.style.display='
 document.addEventListener('click',function(e){if(!e.target.closest('.cb')){$('sug').style.display=$('supBox').style.display='none';['cbrBox','cmoBox','cptBox'].forEach(function(z){var cb=$(z);if(cb)cb.style.display='none'})}});
 var U={n:'',p:'',br:''};
 function $(i){return document.getElementById(i)}
-var BK={sE:'s8',s11:'s2',s10:'s2',s9:'s2',s8:'s3',s3:'s2',s5:'s2',s4:'s3',s6:'s3',s7:1};
+var BK={s12:'s2',sE:'s8',s11:'s2',s10:'s2',s9:'s2',s8:'s3',s3:'s2',s5:'s2',s4:'s3',s6:'s3',s7:1};
 function go(s){U.cur=s;document.querySelectorAll('.screen').forEach(function(x){x.className='screen'+(x.id==s?' on':'')});$('bk').style.display=BK[s]?'block':'none';window.scrollTo(0,0)}
 function back(){var t=BK[U.cur];go(t===1?(U.back||'s3'):t)}
 var SND=(function(){var c=null,on=true;try{on=localStorage.getItem('smart_snd')!=='0'}catch(e){}
 function ac(){if(!c){try{c=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(c&&c.state==='suspended'){try{c.resume()}catch(e){}}return c}
 function tone(f,d,v,t0,ty){var x=ac();if(!x)return;try{var o=x.createOscillator(),g=x.createGain(),t=x.currentTime+(t0||0);o.type=ty||'sine';o.frequency.value=f;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v,t+0.006);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(x.destination);o.start(t);o.stop(t+d+0.03)}catch(e){}}
 return{tap:function(){if(on)tone(640,0.055,0.06)},ok:function(){if(on){tone(660,0.12,0.07);tone(990,0.2,0.07,0.1)}},get on(){return on},set:function(v){on=!!v;try{localStorage.setItem('smart_snd',on?'1':'0')}catch(e){}}}})();
-var SNDOK={supPayAdd:1,supPayEdit:1,supPayDel:1,addEntry:1,startShift:1,endShift:1,ownerEditEntry:1,ownerDeleteEntries:1,ownerAdd:1,ownerSaveStaff:1,ownerDelStaff:1};
+var SNDOK={supPayAdd:1,supPayEdit:1,supPayDel:1,addEntry:1,startShift:1,endShift:1,ownerEditEntry:1,ownerDeleteEntries:1,ownerAdd:1,ownerSaveStaff:1,ownerDelStaff:1,approvalSet:1};
 document.addEventListener('pointerdown',function(e){var b=e.target&&e.target.closest?e.target.closest('button'):null;if(b&&!b.disabled&&b.id!=='snd')SND.tap()},true);
 var API='https://script.google.com/macros/s/AKfycbzw5nAqZLjD8PFOWXJi_hTlyonfVZZT_RMucqAdhcC1i00V5gUqDRqL7qQ8twNAvLkX/exec';
 function run(fn,args,ok,fail){
@@ -129,7 +131,7 @@ U.n=n;U.p=p;rmSave2(n,p);SUPS=mergeSups(r.suppliers||[]);$('hello').textContent=
 $('brs').innerHTML='';
 r.branches.forEach(function(b){var x=document.createElement('button');x.className='branch';x.textContent=b;x.onclick=function(){pick(b)};$('brs').appendChild(x)});
 $('ownBtn').style.display=r.isOwner?'block':'none';$('allBtn').style.display=r.isOwner?'block':'none';$('supBtn').style.display=r.isOwner?'block':'none';$('mineBtn').style.display=r.isOwner?'none':'';Array.prototype.forEach.call(document.querySelectorAll('button[onclick^="sal("]'),function(b){b.style.display=r.isOwner?'none':''});var ob=$('ownerBtn');ob.style.display=r.ownerUrl?'block':'none';ob.onclick=function(){var w=window.open(r.ownerUrl,'_blank');if(!w){try{window.top.location.href=r.ownerUrl}catch(e){location.href=r.ownerUrl}}};
-go('s2');
+go('s2');if(r.isOwner)apStart();else apStop();
 },function(m){$('b1').disabled=false;$('e1').textContent='مشكلة في الاتصال، جرب تاني'});
 }
 function pick(b){
@@ -142,13 +144,21 @@ else if(r.state=='open')go('s3');
 else showEnded(r);
 },function(){$('e5').textContent='مشكلة في الاتصال';go('s5')});
 }
+function getLoc(cb){var done=0;function fin(l){if(done)return;done=1;cb(l)}
+if(!navigator.geolocation){fin({err:'unavail'});return}
+try{navigator.geolocation.getCurrentPosition(function(p){fin({lat:p.coords.latitude,lon:p.coords.longitude,acc:Math.round(p.coords.accuracy*10)/10,age:Math.max(0,Date.now()-p.timestamp)})},function(e){fin({err:e&&e.code==1?'denied':'unavail'})},{enableHighAccuracy:true,timeout:15000,maximumAge:0})}catch(x){fin({err:'unavail'})}
+setTimeout(function(){fin({err:'unavail'})},20000)}
+function geoMsg(r){var t={far:'انت بعيد عن الفرع بـ '+r.dist+' متر',denied:'مش قادر أعرف موقعك',unavail:'مش قادر أعرف موقعك',lowacc:'الموقع مش دقيق'+(r.acc?' (±'+r.acc+' متر)':''),stale:'الموقع قديم'}[r.geo];
+var d={far:'لازم تكون جوه الفرع عشان تسجل. قرّب وجرب تاني',denied:'اسمح للتطبيق بالوصول للموقع (Location) من إعدادات الموبايل، وبعدين جرب تاني',unavail:'شغّل الـ GPS وجرب تاني',lowacc:'اطلع مكان مفتوح أو استنى ثواني وجرب تاني',stale:'جرب تاني'}[r.geo];
+return t?esc(t)+'<br><span style="font-size:14px">'+esc(d)+'</span>':'حصلت مشكلة'}
 function startDay(){
-$('b5').disabled=true;$('e5').textContent='';
-run('startShift',[U.n,U.p,U.br],function(r){
+$('b5').disabled=true;$('e5').style.color='var(--m)';$('e5').textContent='جاري تحديد موقعك...';
+getLoc(function(L){$('e5').style.color='';$('e5').textContent='';
+run('startShift',[U.n,U.p,U.br,L.lat===undefined?'':L.lat,L.lon===undefined?'':L.lon,L.acc===undefined?'':L.acc,L.age===undefined?'':L.age,L.err||''],function(r){
 $('b5').disabled=false;
-if(!r.ok){$('e5').textContent='حصلت مشكلة';return}
-$('okMsg').textContent=r.late>0?'بدأت اليومية '+r.start+' (متأخر '+r.late+' دقيقة)':'بدأت اليومية '+r.start+' ✓';$('okMsg').style.display='block';go('s3');
-},function(){$('b5').disabled=false;$('e5').textContent='مشكلة في الاتصال، جرب تاني'});
+if(!r.ok){$('e5').innerHTML=geoMsg(r);return}
+$('okMsg').innerHTML=esc(r.late>0?'بدأت اليومية '+r.start+' (متأخر '+r.late+' دقيقة)':'بدأت اليومية '+r.start+' ✓')+(r.dist!==undefined&&r.dist!==''?'<br><span style="font-size:14px">انت على بعد '+esc(r.dist)+' متر من الفرع</span>':'');$('okMsg').style.display='block';go('s3');
+},function(){$('b5').disabled=false;$('e5').textContent='مشكلة في الاتصال، جرب تاني'})});
 }
 function totBox(r){var h='<div class="cnt">عدد الأجهزة: '+r.count+'</div><div class="closing"><div class="sub">التسليم '+r.sumDel+' - قطع الغيار '+r.sumPart+'</div>إجمالي التقفيل: <b>'+r.closing+'</b>';if(r.payCash!==undefined){h+='<div class="pm"><span>فلوس</span><b>'+r.payCash+'</b></div><div class="pm"><span>انستاباى</span><b>'+r.payInsta+'</b></div><div class="pm"><span>ڤوداڤون كاش</span><b>'+r.payVf+'</b></div>';if(r.payNone)h+='<div class="pm"><span>من غير طريقة دفع</span><b>'+r.payNone+'</b></div>'}return h+'</div>'}
 function endPreview(){
@@ -157,8 +167,9 @@ run('getShift',[U.n,U.p,U.br],function(s){if(s.state=='ended'){showEnded(s);retu
 run('getMyEntries',[U.n,U.p,today(),U.br],function(r){$('endBody').innerHTML=r.ok?totBox(r):''},function(){$('e6').textContent='مشكلة في الاتصال'})},function(){$('e6').textContent='مشكلة في الاتصال'});
 }
 function confirmEnd(){
-$('b6').disabled=true;
-run('endShift',[U.n,U.p,U.br],function(r){$('b6').disabled=false;if(r.ok)showEnded(r,true)},function(){$('b6').disabled=false;$('e6').textContent='مشكلة في الاتصال، جرب تاني'});
+$('b6').disabled=true;$('e6').style.color='var(--m)';$('e6').textContent='جاري تحديد موقعك...';
+getLoc(function(L){$('e6').style.color='';$('e6').textContent='';
+run('endShift',[U.n,U.p,U.br,L.lat===undefined?'':L.lat,L.lon===undefined?'':L.lon,L.acc===undefined?'':L.acc,L.age===undefined?'':L.age,L.err||''],function(r){$('b6').disabled=false;if(r.geo){$('e6').innerHTML=geoMsg(r);return}if(r.ok)showEnded(r,true)},function(){$('b6').disabled=false;$('e6').textContent='مشكلة في الاتصال، جرب تاني'})});
 }
 function showEnded(r,fresh){
 var sh=r.shift||r;
@@ -330,9 +341,20 @@ if(r.noRate)t='<div class="err">لسه اليومية متحددتش، كلم ا
 $('salBody').innerHTML='<div class="cnt">'+'من <bdi>'+fd(r.from)+'</bdi> إلى <bdi>'+fd(lastDay(r.to))+'</bdi></div>'+t;
 },function(){$('salBody').innerHTML='';$('e7').textContent='مشكلة في الاتصال'});
 }
+var AP={n:-1,t:null,items:[]};
+function apBadge(){var b=$('apprBadge');if(AP.n>0){b.textContent=AP.n;b.style.display='inline-block'}else b.style.display='none'}
+function apLoad(cb){if(!U.n)return;run('approvalList',[U.n,U.p],function(r){if(!r||!r.ok)return;var o=AP.n;AP.items=r.items||[];AP.n=AP.items.length;if(o>=0&&AP.n>o){SND.ok();try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}}apBadge();$('apprBtn').style.display=(r.on||AP.n>0)?'block':'none';if(cb)cb()},function(){})}
+function apStart(){AP.n=-1;if(AP.t)clearInterval(AP.t);apLoad();AP.t=setInterval(function(){if(document.visibilityState!=='hidden'&&(U.cur==='s2'||U.cur==='s12'))apLoad(U.cur==='s12'?apRender:0)},20000)}
+function apStop(){if(AP.t)clearInterval(AP.t);AP.t=null;AP.n=-1;$('apprBtn').style.display='none'}
+function apRender(){$('apCnt').textContent=AP.n?('في '+AP.n+' منتظر اعتمادك'):'مفيش حاجة منتظرة ✓';
+$('apList').innerHTML=AP.items.map(function(x,i){return '<div class="closing" style="margin:10px 0"><div style="font-size:19px"><b>'+esc(x.name)+'</b> - '+esc(x.br)+'</div><div class="sub">'+(x.kind==='in'?'دخول':'خروج')+' الساعة '+esc(x.time)+(x.day!==today()?' ('+esc(x.day)+')':'')+(x.dist!==''?' - على بعد '+esc(x.dist)+' متر':'')+'</div><div style="display:flex;gap:10px;margin-top:10px"><button style="flex:1;background:#2e9e57;color:#fff;font-size:20px;padding:16px" onclick="apAct('+i+',1)">اعتماد</button><button style="flex:1;background:#d63a30;color:#fff;font-size:20px;padding:16px" onclick="apAct('+i+',0)">رفض</button></div></div>'}).join('')}
+function apOpen(){}
+function apprOpen(){$('e12').textContent='';go('s12');apRender();apLoad(apRender)}
+function apAct(i,ok){var x=AP.items[i];if(!x)return;var bs=document.querySelectorAll('#apList button');Array.prototype.forEach.call(bs,function(b){b.disabled=true});
+run('approvalSet',[U.n,U.p,x.row,x.kind,ok?1:0],function(r){if(r&&r.items){AP.items=r.items;AP.n=r.items.length;apBadge();apRender()}else apLoad(apRender)},function(){$('e12').textContent='مشكلة في الاتصال، جرب تاني';apRender()})}
 function openOwner(){if(window.OW){OW.menu();return}
 run('getOwnerUi',[U.n,U.p],function(o){var c=document.createElement('div');c.innerHTML=o.html;var w=document.querySelector('.wrap');while(c.firstChild)w.appendChild(c.firstChild);upDates(w);new Function(o.js)();OW.menu()},function(){$('hello').textContent='مشكلة في الاتصال'})}
-function logout(){var tk=(U.p&&String(U.p).indexOf('T.')==0)?U.p:'';if(!tk){try{tk=(JSON.parse(localStorage.getItem(RMK)||'null')||{}).t||''}catch(e){}}if(tk)run('revokeToken',[U.n,tk],function(){},function(){});rmClear();U={n:'',p:'',br:''};$('pin').value='';go('s1')}
+function logout(){apStop();var tk=(U.p&&String(U.p).indexOf('T.')==0)?U.p:'';if(!tk){try{tk=(JSON.parse(localStorage.getItem(RMK)||'null')||{}).t||''}catch(e){}}if(tk)run('revokeToken',[U.n,tk],function(){},function(){});rmClear();U={n:'',p:'',br:''};$('pin').value='';go('s1')}
 var CHEER=["عاش يا بطل! 💪","هو دا الكلام 👍🏻","ابعت ياللى بتبعت 💵","تسلم ايدك يا هندسه 👏","نجم الصيانه اقسم بالله 👨‍🔧","انت معلم واحنا منك نتعلم 😍","يوم حلو بإذن الله ☀️","إنت نجم الفرع ⭐"],CHEERLAST=-1,CHEERT=null;
 function cheer(){var i;do{i=Math.floor(Math.random()*CHEER.length)}while(i===CHEERLAST&&CHEER.length>1);CHEERLAST=i;var e=document.getElementById("cheer");if(!e){e=document.createElement("div");e.id="cheer";e.style.cssText="position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);max-width:88%;padding:14px 22px;border-radius:14px;background:#F5B301;color:#1a1a1a;font-size:19px;font-weight:700;text-align:center;z-index:9999;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.4);transition:opacity .3s;opacity:0";document.body.appendChild(e)}e.textContent=CHEER[i];e.style.opacity="1";clearTimeout(CHEERT);CHEERT=setTimeout(function(){e.style.opacity="0"},2500)}
 function save(){
