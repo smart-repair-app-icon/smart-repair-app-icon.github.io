@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261128r">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261128s">
 <script>(function(){try{var m=document.querySelector('meta[name=build]').content;fetch(location.pathname+'?c='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="build" content="([^"]+)"/);if(x&&x[1]!==m&&sessionStorage.getItem('smart_rl')!==x[1]){sessionStorage.setItem('smart_rl',x[1]);location.replace(location.pathname+'?v='+x[1])}}).catch(function(){})}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>SMART</title>
@@ -299,7 +299,7 @@ function crow(x,hl){var h='<div class="item"><div class="top"><span>'+esc(x[0])+
 x[4].forEach(function(m){h+='<div class="mrow'+(m==hl?' me':'')+'" dir="ltr">'+esc(m)+'</div>'});
 if(x[5]>x[4].length)h+='<div class="dt">+'+(x[5]-x[4].length)+'</div>';
 return h+'</div>'}
-function cDraw(){var a=cdd(CR).filter(function(x){return x[5]>1&&(!CP||x[0]==CP)});$('cList').innerHTML=a.map(function(x){return crow(x,CM&&CM[1])}).join('')}
+function cDraw(){var a=cdd(CR).filter(function(x){return x[5]>1&&(!CP||x[0]==CP)});$('cList').innerHTML=a.length?a.map(function(x){return crow(x,CM&&CM[1])}).join(''):(CM?'<div class="row" style="color:var(--m);text-align:center;padding:24px 0">لا يوجد توافق</div>':'')}
 function compatDevPick(codes){var my=++CSEQ;$('cCnt').textContent='جاري البحث...';$('cList').innerHTML='';var rows=[],left=codes.length,bad=0;
 function fin(){if(my!=CSEQ)return;if(bad&&!rows.length){$('cCnt').textContent='حصلت مشكلة';return}$('cCnt').textContent='';CR=cnorm(rows);cDraw()}
 codes.forEach(function(c){run('compatDev',[U.n,U.p,c],function(r){if(r&&r.ok)rows=rows.concat(r.rows);else bad++;if(--left==0)fin()},function(){bad++;if(--left==0)fin()})})}
