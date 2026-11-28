@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261129e">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261129f">
 <script>(function(){try{var m=document.querySelector('meta[name=build]').content;fetch(location.pathname+'?c='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="build" content="([^"]+)"/);if(x&&x[1]!==m&&sessionStorage.getItem('smart_rl')!==x[1]){sessionStorage.setItem('smart_rl',x[1]);location.replace(location.pathname+'?v='+x[1])}}).catch(function(){})}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>SMART</title>
@@ -151,8 +151,8 @@ function getLoc(cb){var done=0;function fin(l){if(done)return;done=1;cb(l)}
 if(!navigator.geolocation){fin({err:'unavail'});return}
 try{navigator.geolocation.getCurrentPosition(function(p){fin({lat:p.coords.latitude,lon:p.coords.longitude,acc:Math.round(p.coords.accuracy*10)/10,age:Math.max(0,Date.now()-p.timestamp)})},function(e){fin({err:e&&e.code==1?'denied':'unavail'})},{enableHighAccuracy:true,timeout:15000,maximumAge:0})}catch(x){fin({err:'unavail'})}
 setTimeout(function(){fin({err:'unavail'})},20000)}
-function geoMsg(r){var t={far:'انت بعيد عن الفرع بـ '+r.dist+' متر',denied:'مش قادر أعرف موقعك',unavail:'مش قادر أعرف موقعك',lowacc:'الموقع مش دقيق'+(r.acc?' (±'+r.acc+' متر)':''),stale:'الموقع قديم'}[r.geo];
-var d={far:'لازم تكون جوه الفرع عشان تسجل. قرّب وجرب تاني',denied:'اسمح للتطبيق بالوصول للموقع (Location) من إعدادات الموبايل، وبعدين جرب تاني',unavail:'شغّل الـ GPS وجرب تاني',lowacc:'اطلع مكان مفتوح أو استنى ثواني وجرب تاني',stale:'جرب تاني'}[r.geo];
+function geoMsg(r){var t={far:'انت بعيد عن الفرع بـ '+r.dist+' متر',denied:'مش قادر أعرف موقعك',unavail:'مش قادر أعرف موقعك',lowacc:'الموقع مش دقيق'+(r.acc?' (±'+r.acc+' متر)':''),stale:'الموقع قديم',nocfg:'موقع الفرع ده لسه متحددش'}[r.geo];
+var d={far:'لازم تكون جوه الفرع عشان تسجل. قرّب وجرب تاني',denied:'اسمح للتطبيق بالوصول للموقع (Location) من إعدادات الموبايل، وبعدين جرب تاني',unavail:'شغّل الـ GPS وجرب تاني',lowacc:'اطلع مكان مفتوح أو استنى ثواني وجرب تاني',stale:'جرب تاني',nocfg:'مش هينفع تسجل حضور أو انصراف في الفرع ده دلوقتي. كلم المالك'}[r.geo];
 return t?esc(t)+'<br><span style="font-size:14px">'+esc(d)+'</span>':'حصلت مشكلة'}
 function startDay(){
 $('b5').disabled=true;$('e5').style.color='var(--m)';$('e5').textContent='جاري تحديد موقعك...';
