@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261128j">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261128k">
 <script>(function(){try{var m=document.querySelector('meta[name=build]').content;fetch(location.pathname+'?c='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="build" content="([^"]+)"/);if(x&&x[1]!==m&&sessionStorage.getItem('smart_rl')!==x[1]){sessionStorage.setItem('smart_rl',x[1]);location.replace(location.pathname+'?v='+x[1])}}).catch(function(){})}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>SMART</title>
@@ -261,13 +261,16 @@ var PM=null,PSEQ=0,PTM=null,PNOTE='';
 function pn(s){return String(s).toLowerCase().replace(/\s+/g,' ').trim()}
 var BRAND_AR={'هواوي':'huawei','سامسونج':'samsung','ايفون':'iphone','شاومي':'xiaomi','اوبو':'oppo','فيفو':'vivo','انفينكس':'infinix','ريلمي':'realme','نوكيا':'nokia','هونر':'honor','اونر':'honor','تكنو':'tecno','ايتل':'itel','موتورولا':'motorola','ريدمي':'redmi','بوكو':'poco','جوجل':'google','سوني':'sony','لينوفو':'lenovo'};
 var CBR=['SAMSUNG','XIAOMI','OPPO','HUAWEI','INFINIX','VIVO','REALME','IPHONE','HONOR','NOKIA','LENOVO','TECNO','ITEL','MOTOROLA','SONY','HTC','GOOGLE','ONEPLUS'],OTH='أخرى';
-var CDEVS=null,CSEQ=0,CB='',CM=null,CR=[],CP='';
+var CDEVS=null,CNAME={},CSEQ=0,CB='',CM=null,CR=[],CP='';
+function ckey(n){return String(n).toLowerCase().replace(/\s+/g,'')}
+function cup(n){return (String(n).match(/[A-Z]/g)||[]).length}
+function cnorm(a){return a.map(function(x){var s={},m=[];x[4].forEach(function(n){var d=CNAME[ckey(n)]||n;if(!s[d]){s[d]=1;m.push(d)}});var me=CM&&CM[1],i=m.indexOf(me);if(i>0){m.splice(i,1);m.unshift(me)}return [x[0],x[1],x[2],x[3],m,x[5]-(x[4].length-m.length)]})}
 function cbrand(n){var f=n.split(' ')[0].toUpperCase();return CBR.indexOf(f)>=0?f:OTH}
 function cshort(n,b){return b==OTH?n:(n.slice(b.length).trim()||n)}
 function compatOpen(){['cbr','cmo','cpt'].forEach(function(i){$(i).value=''});CB='';CM=null;CR=[];CP='';$('cList').innerHTML='';$('e11').textContent='';go('s11');
 if(CDEVS){$('cCnt').textContent='';return}
 $('cCnt').textContent='جاري التحميل...';
-run('compatMeta',[U.n,U.p],function(r){if(!r||!r.ok){$('cCnt').textContent='حصلت مشكلة';return}CDEVS=r.devs;CDEVS.forEach(function(d){d[3]=cbrand(d[1]);d[4]=cshort(d[1],d[3])});$('cCnt').textContent=''},function(){$('cCnt').textContent='مشكلة في الاتصال'})}
+run('compatMeta',[U.n,U.p],function(r){if(!r||!r.ok){$('cCnt').textContent='حصلت مشكلة';return}var g={},ks=[];r.devs.forEach(function(d){var k=ckey(d[1]);if(!g[k]){g[k]=[];ks.push(k)}g[k].push(d)});CNAME={};CDEVS=ks.map(function(k){var a=g[k].slice().sort(function(x,y){return (y[2]-x[2])||(cup(y[1])-cup(x[1]))});CNAME[k]=a[0][1];return [a[0][0],a[0][1],a[0][2],'','',a.map(function(d){return d[0]})]});CDEVS.forEach(function(d){d[3]=cbrand(d[1]);d[4]=cshort(d[1],d[3])});$('cCnt').textContent=''},function(){$('cCnt').textContent='مشكلة في الاتصال'})}
 function cBox(k){return $({b:'cbrBox',m:'cmoBox',p:'cptBox'}[k])}
 function cOpen(k){if(!CDEVS)return;['b','m','p'].forEach(function(x){if(x!=k)cBox(x).style.display='none'});var box=cBox(k),opts=[];
 if(k=='b'){var cnt={};CDEVS.forEach(function(d){cnt[d[3]]=(cnt[d[3]]||0)+1});opts=Object.keys(cnt).sort(function(a,b){return a==OTH?1:b==OTH?-1:cnt[b]-cnt[a]}).map(function(b){return [b,b]});opts.unshift(['','الكل'])}
@@ -280,7 +283,7 @@ if(!opts.length){box.style.display='none';return}
 box.innerHTML='';opts.forEach(function(o){var v=document.createElement('div');v.textContent=o[1];v.addEventListener('click',function(){box.style.display='none';cPick(k,o[0])});box.appendChild(v)});
 box.style.display='block'}
 function cPick(k,v){if(k=='b'){CB=v;$('cbr').value=v;if(CM&&CM[3]!=v){CM=null;CR=[];CP='';$('cmo').value='';$('cpt').value='';$('cList').innerHTML='';$('cCnt').textContent=''}}
-else if(k=='m'){CM=v;$('cmo').value=CB?v[4]:v[1];$('cmo').blur();if(!CB||CB!=v[3]){CB=v[3];$('cbr').value=CB}CP='';$('cpt').value='';compatDevPick(v[0])}
+else if(k=='m'){CM=v;$('cmo').value=CB?v[4]:v[1];$('cmo').blur();if(!CB||CB!=v[3]){CB=v[3];$('cbr').value=CB}CP='';$('cpt').value='';compatDevPick(v[5])}
 else{CP=v;$('cpt').value=v;cDraw()}}
 function cdd(a){var s={};return a.filter(function(x){var k=x[0]+'|'+x[1]+'|'+x[3]+'|'+x[4].join('|');if(s[k])return false;s[k]=1;return true})}
 function crow(x,hl){var h='<div class="item"><div class="top"><span>'+esc(x[0])+'</span></div>'+(x[3]?'<div class="dt" dir="ltr" style="text-align:right">'+esc(x[3])+'</div>':'');
@@ -288,9 +291,9 @@ x[4].forEach(function(m){h+='<div class="mrow'+(m==hl?' me':'')+'" dir="ltr">'+e
 if(x[5]>x[4].length)h+='<div class="dt">+'+(x[5]-x[4].length)+'</div>';
 return h+'</div>'}
 function cDraw(){var a=cdd(CR).filter(function(x){return x[5]>1&&(!CP||x[0]==CP)});$('cList').innerHTML=a.map(function(x){return crow(x,CM&&CM[1])}).join('')}
-function compatDevPick(code){var my=++CSEQ;$('cCnt').textContent='جاري البحث...';$('cList').innerHTML='';
-run('compatDev',[U.n,U.p,code],function(r){if(my!=CSEQ)return;if(!r||!r.ok){$('cCnt').textContent='حصلت مشكلة';return}
-$('cCnt').textContent='';CR=r.rows;cDraw()},function(){if(my==CSEQ)$('cCnt').textContent='مشكلة في الاتصال'})}
+function compatDevPick(codes){var my=++CSEQ;$('cCnt').textContent='جاري البحث...';$('cList').innerHTML='';var rows=[],left=codes.length,bad=0;
+function fin(){if(my!=CSEQ)return;if(bad&&!rows.length){$('cCnt').textContent='حصلت مشكلة';return}$('cCnt').textContent='';CR=cnorm(rows);cDraw()}
+codes.forEach(function(c){run('compatDev',[U.n,U.p,c],function(r){if(r&&r.ok)rows=rows.concat(r.rows);else bad++;if(--left==0)fin()},function(){bad++;if(--left==0)fin()})})}
 function partsOpen(){$('pq').value='';$('pList').innerHTML='';$('pCnt').textContent='';$('pNote').textContent=PNOTE;$('pNote').style.display=PNOTE?'block':'none';go('s10');
 if(PM){$('pT').value='';$('pB').value='';partsDraw(1);return}
 $('e10').textContent='جاري التحميل...';
