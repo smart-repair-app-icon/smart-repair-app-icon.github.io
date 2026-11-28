@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261128w">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261128x">
 <script>(function(){try{var m=document.querySelector('meta[name=build]').content;fetch(location.pathname+'?c='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="build" content="([^"]+)"/);if(x&&x[1]!==m&&sessionStorage.getItem('smart_rl')!==x[1]){sessionStorage.setItem('smart_rl',x[1]);location.replace(location.pathname+'?v='+x[1])}}).catch(function(){})}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>SMART</title>
@@ -142,13 +142,21 @@ else if(r.state=='open')go('s3');
 else showEnded(r);
 },function(){$('e5').textContent='مشكلة في الاتصال';go('s5')});
 }
+function getLoc(cb){var done=0;function fin(l){if(done)return;done=1;cb(l)}
+if(!navigator.geolocation){fin({err:'unavail'});return}
+try{navigator.geolocation.getCurrentPosition(function(p){fin({lat:p.coords.latitude,lon:p.coords.longitude,acc:Math.round(p.coords.accuracy*10)/10,age:Math.max(0,Date.now()-p.timestamp)})},function(e){fin({err:e&&e.code==1?'denied':'unavail'})},{enableHighAccuracy:true,timeout:15000,maximumAge:0})}catch(x){fin({err:'unavail'})}
+setTimeout(function(){fin({err:'unavail'})},20000)}
+function geoMsg(r){var t={far:'انت بعيد عن الفرع بـ '+r.dist+' متر',denied:'مش قادر أعرف موقعك',unavail:'مش قادر أعرف موقعك',lowacc:'الموقع مش دقيق'+(r.acc?' (±'+r.acc+' متر)':''),stale:'الموقع قديم'}[r.geo];
+var d={far:'لازم تكون جوه الفرع عشان تسجل. قرّب وجرب تاني',denied:'اسمح للتطبيق بالوصول للموقع (Location) من إعدادات الموبايل، وبعدين جرب تاني',unavail:'شغّل الـ GPS وجرب تاني',lowacc:'اطلع مكان مفتوح أو استنى ثواني وجرب تاني',stale:'جرب تاني'}[r.geo];
+return t?esc(t)+'<br><span style="font-size:14px">'+esc(d)+'</span>':'حصلت مشكلة'}
 function startDay(){
-$('b5').disabled=true;$('e5').textContent='';
-run('startShift',[U.n,U.p,U.br],function(r){
+$('b5').disabled=true;$('e5').style.color='var(--m)';$('e5').textContent='جاري تحديد موقعك...';
+getLoc(function(L){$('e5').style.color='';$('e5').textContent='';
+run('startShift',[U.n,U.p,U.br,L.lat===undefined?'':L.lat,L.lon===undefined?'':L.lon,L.acc===undefined?'':L.acc,L.age===undefined?'':L.age,L.err||''],function(r){
 $('b5').disabled=false;
-if(!r.ok){$('e5').textContent='حصلت مشكلة';return}
-$('okMsg').textContent=r.late>0?'بدأت اليومية '+r.start+' (متأخر '+r.late+' دقيقة)':'بدأت اليومية '+r.start+' ✓';$('okMsg').style.display='block';go('s3');
-},function(){$('b5').disabled=false;$('e5').textContent='مشكلة في الاتصال، جرب تاني'});
+if(!r.ok){$('e5').innerHTML=geoMsg(r);return}
+$('okMsg').innerHTML=esc(r.late>0?'بدأت اليومية '+r.start+' (متأخر '+r.late+' دقيقة)':'بدأت اليومية '+r.start+' ✓')+(r.dist!==undefined&&r.dist!==''?'<br><span style="font-size:14px">انت على بعد '+esc(r.dist)+' متر من الفرع</span>':'');$('okMsg').style.display='block';go('s3');
+},function(){$('b5').disabled=false;$('e5').textContent='مشكلة في الاتصال، جرب تاني'})});
 }
 function totBox(r){var h='<div class="cnt">عدد الأجهزة: '+r.count+'</div><div class="closing"><div class="sub">التسليم '+r.sumDel+' - قطع الغيار '+r.sumPart+'</div>إجمالي التقفيل: <b>'+r.closing+'</b>';if(r.payCash!==undefined){h+='<div class="pm"><span>فلوس</span><b>'+r.payCash+'</b></div><div class="pm"><span>انستاباى</span><b>'+r.payInsta+'</b></div><div class="pm"><span>ڤوداڤون كاش</span><b>'+r.payVf+'</b></div>';if(r.payNone)h+='<div class="pm"><span>من غير طريقة دفع</span><b>'+r.payNone+'</b></div>'}return h+'</div>'}
 function endPreview(){
@@ -157,8 +165,9 @@ run('getShift',[U.n,U.p,U.br],function(s){if(s.state=='ended'){showEnded(s);retu
 run('getMyEntries',[U.n,U.p,today(),U.br],function(r){$('endBody').innerHTML=r.ok?totBox(r):''},function(){$('e6').textContent='مشكلة في الاتصال'})},function(){$('e6').textContent='مشكلة في الاتصال'});
 }
 function confirmEnd(){
-$('b6').disabled=true;
-run('endShift',[U.n,U.p,U.br],function(r){$('b6').disabled=false;if(r.ok)showEnded(r,true)},function(){$('b6').disabled=false;$('e6').textContent='مشكلة في الاتصال، جرب تاني'});
+$('b6').disabled=true;$('e6').style.color='var(--m)';$('e6').textContent='جاري تحديد موقعك...';
+getLoc(function(L){$('e6').style.color='';$('e6').textContent='';
+run('endShift',[U.n,U.p,U.br,L.lat===undefined?'':L.lat,L.lon===undefined?'':L.lon,L.acc===undefined?'':L.acc,L.age===undefined?'':L.age,L.err||''],function(r){$('b6').disabled=false;if(r.geo){$('e6').innerHTML=geoMsg(r);return}if(r.ok)showEnded(r,true)},function(){$('b6').disabled=false;$('e6').textContent='مشكلة في الاتصال، جرب تاني'})});
 }
 function showEnded(r,fresh){
 var sh=r.shift||r;
