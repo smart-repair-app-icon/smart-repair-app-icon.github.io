@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261128l">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261128m">
 <script>(function(){try{var m=document.querySelector('meta[name=build]').content;fetch(location.pathname+'?c='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="build" content="([^"]+)"/);if(x&&x[1]!==m&&sessionStorage.getItem('smart_rl')!==x[1]){sessionStorage.setItem('smart_rl',x[1]);location.replace(location.pathname+'?v='+x[1])}}).catch(function(){})}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>SMART</title>
@@ -292,7 +292,7 @@ box.style.display='block'}
 function cPick(k,v){if(k=='b'){CB=v;$('cbr').value=v;if(CM&&CM[3]!=v){CM=null;CR=[];CP='';$('cmo').value='';$('cpt').value='';$('cList').innerHTML='';$('cCnt').textContent=''}}
 else if(k=='m'){CM=v;$('cmo').value=CB?v[4]:v[1];$('cmo').blur();if(!CB||CB!=v[3]){CB=v[3];$('cbr').value=CB}CP='';$('cpt').value='';compatDevPick(v[5])}
 else{CP=v;$('cpt').value=v;cDraw()}}
-function cdd(a){var s={};return a.filter(function(x){var k=x[0]+'|'+x[1]+'|'+x[3]+'|'+x[4].join('|');if(s[k])return false;s[k]=1;return true})}
+function cdd(a){var s={},o=[];a.forEach(function(x){var k=x[0]+'|'+x[4].slice().sort().join('|')+'|'+x[5];if(s[k]){if(s[k][3]!==x[3])s[k][3]='';return}s[k]=x.slice();o.push(s[k])});return o}
 function crow(x,hl){var h='<div class="item"><div class="top"><span>'+esc(x[0])+'</span></div>'+(x[3]?'<div class="dt" dir="ltr" style="text-align:right">'+esc(x[3])+'</div>':'');
 x[4].forEach(function(m){h+='<div class="mrow'+(m==hl?' me':'')+'" dir="ltr">'+esc(m)+'</div>'});
 if(x[5]>x[4].length)h+='<div class="dt">+'+(x[5]-x[4].length)+'</div>';
