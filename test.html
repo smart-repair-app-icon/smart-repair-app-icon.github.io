@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261128g">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261128h">
 <script>(function(){try{var m=document.querySelector('meta[name=build]').content;fetch(location.pathname+'?c='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="build" content="([^"]+)"/);if(x&&x[1]!==m&&sessionStorage.getItem('smart_rl')!==x[1]){sessionStorage.setItem('smart_rl',x[1]);location.replace(location.pathname+'?v='+x[1])}}).catch(function(){})}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>SMART</title>
@@ -280,7 +280,7 @@ if(x[5]>x[4].length)h+='<div class="dt">+'+(x[5]-x[4].length)+'</div>';
 return h+'</div>'}
 function compatDevPick(code){var my=++CSEQ;$('cpq').value='';$('cCnt').textContent='جاري البحث...';$('cList').innerHTML='';
 run('compatDev',[U.n,U.p,code],function(r){if(my!=CSEQ)return;if(!r||!r.ok){$('cCnt').textContent='حصلت مشكلة';return}
-$('cCnt').textContent=r.name;$('cList').innerHTML=cdd(r.rows).map(function(x){return crow(x,r.name)}).join('')},function(){if(my==CSEQ)$('cCnt').textContent='مشكلة في الاتصال'})}
+$('cCnt').textContent=r.name;$('cList').innerHTML=cdd(r.rows).filter(function(x){return x[5]>1}).map(function(x){return crow(x,r.name)}).join('')},function(){if(my==CSEQ)$('cCnt').textContent='مشكلة في الاتصال'})}
 function compatQDraw(){clearTimeout(CTM);var q=$('cpq').value;
 if(!q.trim()){CSEQ++;$('cList').innerHTML='';$('cCnt').textContent=CDEVS?CTOT+' توافق - اختار جهاز او اكتب اسم القطعة':'';return}
 CTM=setTimeout(function(){var my=++CSEQ;$('cCnt').textContent='جاري البحث...';
