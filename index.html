@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261129j">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261129j2">
 <script>(function(){try{var m=document.querySelector('meta[name=build]').content;fetch(location.pathname+'?c='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="build" content="([^"]+)"/);if(x&&x[1]!==m&&sessionStorage.getItem('smart_rl')!==x[1]){sessionStorage.setItem('smart_rl',x[1]);location.replace(location.pathname+'?v='+x[1])}}).catch(function(){})}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>SMART</title>
@@ -384,8 +384,9 @@ function apprOpen(){$('e12').textContent='';go('s12');apRender();apLoad(apRender
 function apAct(i,ok){var x=AP.items[i];if(!x)return;var bs=document.querySelectorAll('#apList button');Array.prototype.forEach.call(bs,function(b){b.disabled=true});
 run('approvalSet',[U.n,U.p,x.row,x.kind,ok?1:0],function(r){if(r&&r.items){AP.items=r.items;AP.n=r.items.length;apBadge();apRender()}else apLoad(apRender)},function(){$('e12').textContent='مشكلة في الاتصال، جرب تاني';apRender()})}
 function mvSheet(){var b=$('ownerBtn'),o=document.getElementById('o1');if(b&&o&&b.parentNode!==o){b.classList.add('mn');o.appendChild(b)}if(b&&b.parentNode===o&&b.onclick)b.style.display='block'}
-function openOwner(){if(window.OW){OW.menu();mvSheet();return}
-run('getOwnerUi',[U.n,U.p],function(o){var c=document.createElement('div');c.innerHTML=o.html;var w=document.querySelector('.wrap');while(c.firstChild)w.appendChild(c.firstChild);upDates(w);new Function(o.js)();OW.menu();mvSheet()},function(){$('hello').textContent='مشكلة في الاتصال'})}
+var OWL=0;
+function openOwner(){if(window.OW){OW.menu();mvSheet();return}if(OWL)return;OWL=1;
+run('getOwnerUi',[U.n,U.p],function(o){OWL=0;if(window.OW){OW.menu();mvSheet();return}var c=document.createElement('div');c.innerHTML=o.html;var w=document.querySelector('.wrap');while(c.firstChild)w.appendChild(c.firstChild);upDates(w);new Function(o.js)();OW.menu();mvSheet()},function(){OWL=0;$('hello').textContent='مشكلة في الاتصال'})}
 function logout(){apStop();var tk=(U.p&&String(U.p).indexOf('T.')==0)?U.p:'';if(!tk){try{tk=(JSON.parse(localStorage.getItem(RMK)||'null')||{}).t||''}catch(e){}}if(tk)run('revokeToken',[U.n,tk],function(){},function(){});rmClear();U={n:'',p:'',br:''};$('pin').value='';go('s1')}
 var CHEER=["عاش يا بطل! 💪","هو دا الكلام 👍🏻","ابعت ياللى بتبعت 💵","تسلم ايدك يا هندسه 👏","نجم الصيانه اقسم بالله 👨‍🔧","انت معلم واحنا منك نتعلم 😍","يوم حلو بإذن الله ☀️","إنت نجم الفرع ⭐"],CHEERLAST=-1,CHEERT=null;
 function cheer(){var i;do{i=Math.floor(Math.random()*CHEER.length)}while(i===CHEERLAST&&CHEER.length>1);CHEERLAST=i;var e=document.getElementById("cheer");if(!e){e=document.createElement("div");e.id="cheer";e.style.cssText="position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);max-width:88%;padding:14px 22px;border-radius:14px;background:#F5B301;color:#1a1a1a;font-size:19px;font-weight:700;text-align:center;z-index:9999;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.4);transition:opacity .3s;opacity:0";document.body.appendChild(e)}e.textContent=CHEER[i];e.style.opacity="1";clearTimeout(CHEERT);CHEERT=setTimeout(function(){e.style.opacity="0"},2500)}
