@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261128s">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261128t">
 <script>(function(){try{var m=document.querySelector('meta[name=build]').content;fetch(location.pathname+'?c='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="build" content="([^"]+)"/);if(x&&x[1]!==m&&sessionStorage.getItem('smart_rl')!==x[1]){sessionStorage.setItem('smart_rl',x[1]);location.replace(location.pathname+'?v='+x[1])}}).catch(function(){})}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>SMART</title>
@@ -268,7 +268,7 @@ var CHIDE={};["531", "532", "9a", "9c", "chinese13pin", "chinese14pin", "chinese
 a('SAMSUNG',['A12','A15','A33','A50','A51','A52','A53','A70','A71','A72','A03S','S5282','NOTE 10']);
 a('HUAWEI',['Y8S','Y9S','Y9 2019','NOVA 3I','NOVA 5I','NOVA 3','MATE 10 LITE']);
 a('IPHONE',['6P','6SP','7G','7P','8G','8P','11','12','13']);
-CFIX['F5']='OPPO F5';CFIX['C30S']='REALME C30S';CFIX['NOTE 13']='XIAOMI NOTE 13';CFIX['8T 5G']='ONEPLUS 8T 5G'})();
+CFIX['SAMSUNG A146P']='SAMSUNG A14 5G';CFIX['SAMSUNG A145P']='SAMSUNG A14 4G';CFIX['SAMSUNG M13 /']='SAMSUNG M13';CFIX['F5']='OPPO F5';CFIX['C30S']='REALME C30S';CFIX['NOTE 13']='XIAOMI NOTE 13';CFIX['8T 5G']='ONEPLUS 8T 5G'})();
 function cfix(n){var u=String(n).trim().toUpperCase();if(CFIX[u])return CFIX[u];return String(n).trim().replace(/^ONE PLUS /i,'ONEPLUS ')}
 function ckey(n){return String(n).toLowerCase().replace(/\s+/g,'')}
 function cup(n){return (String(n).match(/[A-Z]/g)||[]).length}
