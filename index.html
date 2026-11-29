@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261129zh"><meta name="ver" content="V3.5">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261129zi"><meta name="ver" content="V3.6">
 <script>(function(){try{var m=document.querySelector('meta[name=build]').content;function chk(){fetch(location.pathname+'?c='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="build" content="([^"]+)"/);if(x&&x[1]!==m&&sessionStorage.getItem('smart_rl')!==x[1]){sessionStorage.setItem('smart_rl',x[1]);location.replace(location.pathname+'?v='+x[1]+'&t='+Date.now())}}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});window.addEventListener('pageshow',function(e){if(e.persisted)chk()});window.addEventListener('focus',chk);document.addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.id='bld';d.textContent=document.querySelector('meta[name=ver]').content;d.style.cssText='display:block;margin:18px 0 0;text-align:center;font-size:14px;color:#c8d0cc;opacity:.9;direction:rtl';document.body.style.paddingBottom='calc(env(safe-area-inset-bottom,0px) + 80px)';document.body.appendChild(d)})}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>SMART</title>
@@ -47,10 +47,10 @@ button.ghost{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,
 <button id="supBtn" class="branch" style="display:none;border-color:var(--y);color:var(--y)" onclick="supAcc()">حساب الموردين</button>
 <button class="ghost" style="color:#ff5a4d;border-color:#ff5a4d;background:rgba(255,90,77,.12)" onclick="logout()">خروج</button>
 </div>
-<div id="sp" class="screen">
-<div class="hi" id="spt"></div>
-<label>الشهر</label><select id="spm" onchange="PV.load()" style="width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--t);font-size:17px;font-family:inherit"></select>
-<div id="spb"></div><div class="err" id="spe"></div>
+<div id="pvs" class="screen">
+<div class="hi" id="pvt"></div>
+<label>الشهر</label><select id="pvm" onchange="PV.load()" style="width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--t);font-size:17px;font-family:inherit"></select>
+<div id="pvb"></div><div class="err" id="pve"></div>
 <button class="ghost" style="color:#ff5a4d;border-color:#ff5a4d;background:rgba(255,90,77,.12)" onclick="logout()">خروج</button>
 </div>
 <div id="s3" class="screen">
@@ -454,15 +454,15 @@ function row(a,b,c){return '<div class="srow'+(c||'')+'"><span>'+a+'</span><b>'+
 function fdt(t){t=String(t);return Number(t.slice(8,10))+'/'+Number(t.slice(5,7))+' '+t.slice(11,16)}
 window.PV={
 open:function(r){
-U.pbr=r.branch;$('spt').textContent='أهلاً '+r.name+' - '+r.branch;
-var m=$('spm');m.innerHTML='';var d=new Date(),y=d.getFullYear(),mo=d.getMonth()+1;
+U.pbr=r.branch;$('pvt').textContent='أهلاً '+r.name+' - '+r.branch;
+var m=$('pvm');m.innerHTML='';var d=new Date(),y=d.getFullYear(),mo=d.getMonth()+1;
 for(var i=0;i<12;i++){var o=document.createElement('option');o.value=y+'-'+(mo<10?'0':'')+mo;o.textContent=mo+'/'+y;m.appendChild(o);mo--;if(mo<1){mo=12;y--}}
-$('spb').innerHTML='';$('spe').textContent='';go('sp');PV.load()},
+$('pvb').innerHTML='';$('pve').textContent='';go('pvs');PV.load()},
 load:function(){
-$('spe').textContent='جاري التحميل...';
-run('partnerView',[U.n,U.p,$('spm').value],function(r){
-if(!r||!r.ok){$('spe').textContent=(r&&r.msg)||'حصلت مشكلة';$('spb').innerHTML='';return}
-$('spe').textContent='';
+$('pve').textContent='جاري التحميل...';
+run('partnerView',[U.n,U.p,$('pvm').value],function(r){
+if(!r||!r.ok){$('pve').textContent=(r&&r.msg)||'حصلت مشكلة';$('pvb').innerHTML='';return}
+$('pve').textContent='';
 var h='<div class="closing"><div class="sub">نصيبك ('+r.pct+'%) من ربح الشهر</div><b>'+r.share+'</b></div>';
 h+=row('مسحوباتك',r.paid)+row('المتبقي',r.rem,' big');
 h+='<div class="cnt" style="margin-top:18px">مسحوباتك</div>';
@@ -470,8 +470,8 @@ h+=r.draws.length?r.draws.map(function(x){return '<div class="item"><div class="
 h+='<div class="cnt" style="margin-top:18px">ملخص الفرع</div>'+row('التسليم',r.t.del)+row('قطع الغيار',r.t.part)+(r.t.exp?row('مصروفات التشغيل',r.t.exp):'')+row('الربح',r.t.profit,' big');
 h+='<div class="cnt" style="margin-top:18px">الشغل ('+r.t.n+')</div>';
 h+=r.rows.length?r.rows.map(function(x){return '<div class="item"><div class="top"><span>'+esc(x.dev)+'</span><span class="dt"><bdi>'+fdt(x.t)+'</bdi></span></div><div class="fl">'+esc(x.flt)+'</div><div class="nums">قطعة: '+esc(x.part===''?'-':x.part)+' | تسليم: '+esc(x.del)+'</div></div>'}).join(''):'<div class="sm" style="color:var(--m)">مفيش شغل الشهر ده</div>';
-$('spb').innerHTML=h;
-},function(){$('spe').textContent='مشكلة في الاتصال'})}
+$('pvb').innerHTML=h;
+},function(){$('pve').textContent='مشكلة في الاتصال'})}
 };
 })();
 </script>
