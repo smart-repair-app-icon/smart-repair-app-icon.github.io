@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261129t"><meta name="ver" content="V2.2">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261129u"><meta name="ver" content="V2.3">
 <script>(function(){try{var m=document.querySelector('meta[name=build]').content;function chk(){fetch(location.pathname+'?c='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="build" content="([^"]+)"/);if(x&&x[1]!==m&&sessionStorage.getItem('smart_rl')!==x[1]){sessionStorage.setItem('smart_rl',x[1]);location.replace(location.pathname+'?v='+x[1]+'&t='+Date.now())}}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});window.addEventListener('pageshow',function(e){if(e.persisted)chk()});window.addEventListener('focus',chk);document.addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.id='bld';d.textContent=document.querySelector('meta[name=ver]').content;d.style.cssText='position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 24px);left:0;right:0;text-align:center;font-size:14px;color:#c8d0cc;opacity:.9;z-index:99;pointer-events:none;direction:rtl';document.body.appendChild(d)})}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>SMART</title>
@@ -268,7 +268,7 @@ cards.push({k:k,s:g[k].s,sub:g[k].r.length+' قطعة · المتبقي '+bal,de
 ST.forEach(function(s){if(!s.ok){warn.push('كشف '+s.name+': تعذر التحميل، المعروض من التسجيلات');return}
 var sp=0,pd=0,n=0,det=[];if(all&&s.open)det.push(LN+'رصيد مرحل: '+s.open+'</div>');
 s.rows.forEach(function(x){if(!inR(x.t))return;n++;if(x.k=='b')sp+=x.amt;else if(x.k=='r')sp-=x.amt;else pd+=x.amt;
-det.push(LN+esc(x.k=='r'?'مرتجع/خصم: '+(x.note||x.ty):x.k=='p'?'سداد'+(x.note?' - '+x.note:''):(x.note||x.ty))+'<br>'+fd(x.t)+' · '+(x.k=='r'?'-':'')+x.amt+'</div>')});
+det.push(LN+esc(x.k=='r'?'مرتجع/خصم: '+(x.note||x.ty):x.k=='p'?'سداد'+(x.note?' - '+x.note:''):(x.ty=='إضافة'?'دليفري'+(x.note?' - '+x.note:''):(x.note||x.ty)))+'<br>'+fd(x.t)+' · '+(x.k=='r'?'-':'')+x.amt+'</div>')});
 if(!n)det.push(LN+'مفيش حركة في الفترة دي</div>');
 cards.push({k:s.name,s:sp,sub:'مدفوع '+pd+' · المتبقي عليك (الإجمالي) '+s.bal+(s.unk?' · '+s.unk+' حركة غير محسوبة':''),det:det})});
 cards.sort(function(a,b){return b.s-a.s});cards.forEach(function(c){tot+=c.s});
