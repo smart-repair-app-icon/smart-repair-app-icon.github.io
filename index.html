@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261130c"><meta name="ver" content="V4.8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261201a"><meta name="ver" content="V4.9">
 <script>(function(){try{var m=document.querySelector('meta[name=build]').content;function chk(){fetch(location.pathname+'?c='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="build" content="([^"]+)"/);if(x&&x[1]!==m&&sessionStorage.getItem('smart_rl')!==x[1]){sessionStorage.setItem('smart_rl',x[1]);location.replace(location.pathname+'?v='+x[1]+'&t='+Date.now())}}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});window.addEventListener('pageshow',function(e){if(e.persisted)chk()});window.addEventListener('focus',chk);document.addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.id='bld';d.textContent=document.querySelector('meta[name=ver]').content;d.style.cssText='display:block;margin:18px 0 0;text-align:center;font-size:14px;color:#c8d0cc;opacity:.9;direction:rtl';document.body.style.paddingBottom='calc(env(safe-area-inset-bottom,0px) + 80px)';document.body.appendChild(d)})}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>SMART</title>
@@ -95,7 +95,7 @@ html button:not(.branch):not(.ghost):active{box-shadow:0 0 0 3px rgba(247,195,49
 <div id="endBody"></div>
 <button id="b6" onclick="confirmEnd()">تأكيد إنهاء اليومية</button>
 <button class="ghost" id="b6b" onclick="go('s3')">رجوع</button>
-<div id="eb" style="display:none"><button onclick="go('s3')">إضافة شغل</button><button class="ghost" onclick="sal('s6')">تفاصيل المرتب</button></div>
+<div id="eb" style="display:none"><button id="addW" onclick="go('s3')">إضافة شغل</button><button class="ghost" onclick="sal('s6')">تفاصيل المرتب</button></div>
 <div class="err" id="e6"></div>
 </div>
 <div id="s7" class="screen">
@@ -219,8 +219,10 @@ run('endShift',[U.n,U.p,U.br,L.lat===undefined?'':L.lat,L.lon===undefined?'':L.l
 }
 function showEnded(r,fresh){
 var sh=r.shift||r;
-if(r.closing===undefined){run('getMyEntries',[U.n,U.p,today(),U.br],function(x){x.shift=sh;showEnded(x)},function(){});return}
-$('endBody').innerHTML='<div class="ok">'+(fresh?'تم إنهاء اليومية ✓ ':'اليومية منتهية ')+(sh.end?('الساعة '+sh.end):'')+'</div>'+totBox(r);
+if(U.own){if(r.closing===undefined){run('getMyEntries',[U.n,U.p,today(),U.br],function(x){x.shift=sh;showEnded(x)},function(){});return}
+$('endBody').innerHTML='<div class="ok">'+(fresh?'تم إنهاء اليومية ✓ ':'اليومية منتهية ')+(sh.end?('الساعة '+sh.end):'')+'</div>'+totBox(r)}
+else{$('endBody').innerHTML='<div class="ok" style="font-size:20px;line-height:1.9;text-align:center;padding:26px 14px">تم تقفيل اليومية يا هندسه 💪🏻<br>نشوفك بكره الساعه ٢ ❤️</div>'}
+if($('addW'))$('addW').style.display=U.own?'':'none';
 $('b6').style.display='none';$('b6b').style.display='none';$('eb').style.display='block';$('e6').textContent='';go('s6');
 }
 function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
