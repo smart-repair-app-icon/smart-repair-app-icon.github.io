@@ -195,8 +195,111 @@
     if (grid.children.length) sc.appendChild(grid);
   }
 
+  /* ---------- desktop dashboard: numbers strip + latest records ---------- */
+  var AR_M = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  var dash = { at: 0, busy: false, key: '', okShown: false };
+
+  function num(v) {
+    var n = parseFloat(String(v == null ? '' : v).replace(/[^\d.\-]/g, ''));
+    return isNaN(n) ? 0 : n;
+  }
+
+  function dashWanted() { return !!(window.U && U.own && U.n && U.br); }
+
+  function mountDash() {
+    var sc = $('s3');
+    if (!sc) return false;
+    if (!dashWanted()) {
+      ['dskStats', 'dskRecs'].forEach(function (id) { var e = $(id); if (e) e.remove(); });
+      return false;
+    }
+    var stats = $('dskStats');
+    if (!stats) {
+      stats = document.createElement('div');
+      stats.id = 'dskStats';
+      stats.className = 'dsStats';
+      stats.innerHTML = '<div class="st"><b>—</b><span>جاري التحميل</span></div>';
+    }
+    if (stats.parentNode !== sc) sc.insertBefore(stats, sc.firstChild);
+    var recs = $('dskRecs');
+    if (!recs) {
+      recs = document.createElement('section');
+      recs.id = 'dskRecs';
+      recs.className = 'dsRecs';
+      recs.innerHTML = '<div class="dsEmpty">جاري التحميل...</div>';
+    }
+    if (recs.parentNode !== sc) sc.appendChild(recs);
+    return true;
+  }
+
+  function loadDash(force) {
+    if (!dashWanted() || typeof window.run !== 'function') return;
+    var m = (typeof today === 'function' ? today() : '').slice(0, 7);
+    var key = U.br + '|' + m;
+    var now = Date.now();
+    if (!force && key === dash.key && now - dash.at < 45000) return;
+    if (dash.busy) return;
+    dash.busy = true;
+    dash.key = key;
+    run('ownerBranchEntries', [U.n, U.p, U.br], function (r) {
+      dash.busy = false; dash.at = Date.now();
+      if (!r || !r.ok) return;
+      try { renderDash(r.rows || []); } catch (e) {}
+    }, function () { dash.busy = false; dash.at = Date.now(); });
+  }
+
+  function statCard(v, label, sub) {
+    return '<div class="st"><b>' + v + '</b><span>' + label + '</span>' + (sub ? '<em>' + sub + '</em>' : '') + '</div>';
+  }
+
+  function renderDash(rows) {
+    var stats = $('dskStats'), recs = $('dskRecs');
+    if (!stats || !recs) return;
+    var m = (typeof today === 'function' ? today() : '').slice(0, 7);
+    var mi = parseInt(m.slice(5, 7), 10) - 1;
+    var mname = AR_M[mi] || '';
+    var month = rows.filter(function (x) { return String(x.t).slice(0, 7) === m; });
+    var del = 0, part = 0;
+    month.forEach(function (x) { del += num(x.del); part += num(x.part); });
+    stats.innerHTML =
+      statCard(month.length, 'أجهزة ' + mname) +
+      statCard(del, 'التسليم (جنيه)') +
+      statCard(part, 'قطع الغيار (جنيه)') +
+      statCard(del - part, 'الفرق', 'تسليم − قطع غيار');
+
+    var last = rows.slice().sort(function (a, b) { return String(a.t) < String(b.t) ? 1 : -1; }).slice(0, 5);
+    var head = '<div class="dsHead"><h3>آخر التسجيلات · ' + esc(U.br) + '</h3><span>' +
+      (month.length ? 'آخر ' + last.length + ' من ' + month.length + ' جهاز في ' + mname : '') + '</span></div>';
+    if (!last.length) {
+      recs.innerHTML = head + '<div class="dsEmpty">مفيش تسجيلات في ' + mname + ' لحد دلوقتي</div>';
+      return;
+    }
+    var body = last.map(function (x) {
+      var p = (x.part === '' || x.part == null) ? '—' : esc(x.part);
+      return '<tr><td>' + esc(x.dev) + '</td><td>' + esc(x.flt) + '</td>' +
+        '<td class="n">' + p + '</td>' +
+        '<td class="dim">' + (x.sup ? esc(x.sup) : '—') + '</td>' +
+        '<td class="n">' + esc(x.del) + '</td>' +
+        '<td>' + (x.pay ? esc(x.pay) : '—') + '</td>' +
+        '<td class="dim">' + fd(String(x.t).slice(0, 10)) + '</td></tr>';
+    }).join('');
+    recs.innerHTML = head +
+      '<table><thead><tr><th>الجهاز</th><th>العطل</th><th>قطعة الغيار</th><th>المورد</th>' +
+      '<th>التسليم</th><th>الدفع</th><th>التاريخ</th></tr></thead><tbody>' + body + '</tbody></table>';
+  }
+
+  function dashTick() {
+    var s = curScreen();
+    if (s !== 's3') { dash.okShown = false; return; }
+    if (!mountDash()) return;
+    var ok = $('okMsg');
+    if (ok && ok.style.display !== 'none' && !dash.okShown) { dash.okShown = true; loadDash(true); return; }
+    if (ok && ok.style.display === 'none') dash.okShown = false;
+    loadDash(false);
+  }
+
   sync(true);
-  setInterval(function () { try { sync(); } catch (e) {} }, 800);
+  setInterval(function () { try { sync(); dashTick(); } catch (e) {} }, 800);
   window.addEventListener('resize', function () {
     if (window.innerWidth < MQ) location.reload();
   });
