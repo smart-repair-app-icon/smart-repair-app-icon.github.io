@@ -1,0 +1,90 @@
+/* SMART - desktop layer (V5.6)
+   Every rule sits inside a min-width query and, for layout changes, behind the
+   .dsk body class that desk.js only sets on a wide, logged-in screen.
+   Phones therefore render exactly what they render today. */
+@media (min-width: 980px) {
+
+  body.dsk { padding-right: 266px !important; padding-bottom: 0 !important; }
+  .dsk .wrap { max-width: none !important; margin: 0 !important; padding: 26px 34px 44px !important; }
+  .dsk .logo { display: none !important; }
+  .dsk #bld { display: none !important; }
+  .dsk .wrap { padding-top: 22px !important; }
+  .dsk #bk { right: calc(266px + 16px) !important; }
+  .dsk .screen.on { max-width: 1180px; margin: 0 auto; padding-top: 30px; }
+
+  /* ---------- sidebar ---------- */
+  #dskSide {
+    position: fixed; top: 0; right: 0; width: 266px; height: 100vh; z-index: 70;
+    display: none; flex-direction: column; gap: 3px; padding: 20px 16px 16px;
+    background: rgba(255,255,255,.045); border-left: 1px solid rgba(255,255,255,.10);
+    -webkit-backdrop-filter: blur(24px) saturate(150%); backdrop-filter: blur(24px) saturate(150%);
+  }
+  #dskSide.on { display: flex; }
+  #dskSide .dsBrand { display: flex; align-items: center; gap: 12px; padding: 2px 6px 14px; margin-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,.08); }
+  #dskSide .dsBrand img { width: 34px; height: auto; filter: drop-shadow(0 0 5px rgba(247,195,49,.45)) drop-shadow(0 0 16px rgba(247,195,49,.3)); }
+  #dskSide .dsBrand b { display: block; font-size: 18px; letter-spacing: .05em; color: var(--y); line-height: 1; }
+  #dskSide .dsBrand i { display: block; font-style: normal; font-size: 8px; letter-spacing: .3em; color: #EDF0EE; opacity: .9; margin-top: 5px; }
+  #dskSide .dsNav { display: flex; flex-direction: column; gap: 3px; flex: 1; min-height: 0; overflow-y: auto; }
+  #dskSide .dnav {
+    display: flex; align-items: center; gap: 10px; width: 100%; margin: 0; padding: 11px 14px;
+    text-align: right; border-radius: 15px; border: 1px solid transparent; background: transparent;
+    color: #C3CCC8 !important; font-size: 15px; font-family: inherit; font-weight: 500;
+    box-shadow: none !important; background: transparent !important; cursor: pointer;
+    background-image: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  }
+  #dskSide .dnav:hover { background: rgba(255,255,255,.07) !important; color: var(--t) !important; }
+  #dskSide .dnav.on { background: rgba(247,195,49,.14) !important; border-color: rgba(247,195,49,.5) !important; color: var(--y) !important; font-weight: 800; }
+  #dskSide .dnav:active { box-shadow: 0 0 0 2px rgba(247,195,49,.4) !important; }
+  #dskSide .dsBadge { margin-right: auto; background: var(--y); color: #1E2422; border-radius: 20px; padding: 1px 8px; font-size: 12px; font-weight: 800; }
+  #dskSide .dsWho {
+    display: flex; align-items: center; gap: 11px; margin-top: 10px; padding: 11px 12px;
+    border-radius: 18px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14);
+  }
+  #dskSide .dsWho .av {
+    width: 36px; height: 36px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center;
+    background: rgba(247,195,49,.2); border: 1px solid rgba(247,195,49,.55); color: var(--y); font-weight: 800; font-size: 15px;
+  }
+  #dskSide .dsWho b { display: block; font-size: 14.5px; }
+  #dskSide .dsWho span { display: block; font-size: 11.5px; color: var(--m); margin-top: 2px; }
+  #dskSide .dsVer { color: #5E6964; font-size: 11px; letter-spacing: .08em; padding: 8px 6px 0; }
+
+  /* ---------- home screen ---------- */
+  .dsk #s2.on { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+  .dsk #s2.on > .hi, .dsk #s2.on > .row, .dsk #s2.on > #brs { grid-column: 1 / -1; }
+  .dsk #s2.on > .branch, .dsk #s2.on > .ghost { margin-top: 0; padding: 20px; font-size: 17px; }
+  .dsk #brs { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+  .dsk #brs .branch { margin-top: 0; }
+  /* the sidebar carries these on desktop, so no duplicate tiles on the home screen */
+  .dsk #s2 > #partsBtn, .dsk #s2 > #compatBtn, .dsk #s2 > #chatBtn, .dsk #s2 > #ownBtn,
+  .dsk #s2 > #supBtn, .dsk #s2 > #apprBtn, .dsk #s2 > #ownerBtn, .dsk #s2 > .ghost { display: none !important; }
+
+  /* ---------- job entry form ---------- */
+  .dgrid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px 18px; margin-top: 6px; }
+  .dgrid .fld { min-width: 0; }
+  .dgrid .fld.full { grid-column: 1 / -1; }
+  .dgrid .fld > label:first-child { margin-top: 0; }
+  .dgrid .btnrow { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .dgrid .btnrow > button, .dgrid .fld.full > button:only-child { width: auto; margin-top: 0; padding: 13px 22px; }
+  .dgrid .cnt { text-align: right; margin-top: 0; }
+  #sE .dgrid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+
+  /* ---------- lists as card grids ---------- */
+  .dsk #list, .dsk #aList, .dsk #fdList, .dsk #apList, .dsk #pList,
+  .dsk #cList, .dsk #sList, .dsk #pvb, .dsk #salBody {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 10px; align-items: start;
+  }
+  .dsk #list .item, .dsk #aList .item, .dsk #fdList .item, .dsk #apList .item, .dsk #pList .item,
+  .dsk #cList .item, .dsk #sList .item, .dsk #pvb .item, .dsk #salBody .item,
+  .dsk #list .srow, .dsk #aList .srow, .dsk #pvb .srow, .dsk #salBody .srow, .dsk #sList .srow { margin-top: 0; }
+  .dsk #pvb .closing, .dsk #salBody .closing, .dsk #sList .srow.big, .dsk #pvb .srow.big,
+  .dsk #pvb .cnt, .dsk #salBody .cnt, .dsk #sList .cnt, .dsk #sTot, .dsk #aCnt { grid-column: 1 / -1; }
+
+  /* ---------- wide screens that hold their own layout ---------- */
+  .dsk #s7 > input[type=month], .dsk #s9 > select, .dsk #s9 > input[type=date] { max-width: 320px; }
+  .dsk #s10 select, .dsk #s11 select { max-width: 420px; }
+  .dsk #s15 > div:last-of-type { max-width: 900px; }
+  .dsk #s15 #chatBody { max-height: 58vh; }
+  .dsk #s4 > input[type=date], .dsk #s8 > input[type=date] { max-width: 320px; }
+  .dsk #s4 > div[dir=ltr], .dsk #s8 > div[dir=ltr], .dsk #s7 > div[dir=ltr] { max-width: 340px; }
+  .dsk #s7 > input[type=month] { max-width: 340px; }
+}
