@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261218b"><meta name="ver" content="V5.10">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261218c"><meta name="ver" content="V5.11">
 <script>(function(){try{var m=document.querySelector('meta[name=build]').content;function chk(){fetch(location.pathname+'?c='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="build" content="([^"]+)"/);if(x&&x[1]!==m&&sessionStorage.getItem('smart_rl')!==x[1]){sessionStorage.setItem('smart_rl',x[1]);location.replace(location.pathname+'?v='+x[1]+'&t='+Date.now())}}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});window.addEventListener('pageshow',function(e){if(e.persisted)chk()});window.addEventListener('focus',chk);document.addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.id='bld';d.textContent=document.querySelector('meta[name=ver]').content;d.style.cssText='display:block;margin:18px 0 0;text-align:center;font-size:14px;color:#c8d0cc;opacity:.9;direction:rtl';document.body.style.paddingBottom='calc(env(safe-area-inset-bottom,0px) + 80px)';document.body.appendChild(d)})}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>SMART</title>
@@ -329,7 +329,7 @@ SR=r.rows;ST=r.st||[];SP=r.pays||[];var ms={};SR.forEach(function(x){ms[String(x
 ST.forEach(function(s){(s.rows||[]).forEach(function(x){ms[x.t.slice(0,7)]=1})});
 ms[tdy().slice(0,7)]=1;
 $('sM').innerHTML=Object.keys(ms).sort().reverse().map(function(m){return '<option value="'+m+'">'+m+'</option>'}).join('');
-$('sMode').value='m';$('sM').value=tdy().slice(0,7);supMode()},function(){$('e9').textContent='مشكلة في الاتصال'})}
+$('sMode').value='d';$('sD').value=tdy();supMode()},function(){$('e9').textContent='مشكلة في الاتصال'})}
 function supDraw(){var g={},cards=[],warn=[],tot=0,all=$('sMode').value=='a',LN='<div class="nums" style="border-bottom:1px solid var(--line);padding:6px 0">';
 SR.forEach(function(x){if(!inR(x.t))return;var k=x.sup||'بدون مورد',v=parseFloat(x.part)||0;(g[k]=g[k]||{s:0,r:[]});g[k].s+=v;g[k].r.push(LN+esc(x.dev)+' - '+esc(x.flt)+'<br>'+fd(x.t)+' · '+esc(x.br)+' · '+esc(x.part===''?'-':x.part)+'</div>')});
 var tb={},tp={};SR.forEach(function(x){var k=x.sup||'بدون مورد';tb[k]=(tb[k]||0)+(parseFloat(x.part)||0)});
