@@ -10,7 +10,7 @@
   .dsk #bld { display: none !important; }
   .dsk .wrap { padding-top: 22px !important; }
   .dsk #bk { right: calc(266px + 16px) !important; }
-  .dsk .screen.on { max-width: 1180px; margin: 0 auto; padding-top: 30px; }
+  .dsk .screen.on { max-width: 1180px; margin: 0 auto; padding-top: 20px; }
 
   /* ---------- sidebar ---------- */
   #dskSide {
@@ -96,27 +96,27 @@
   .dsk #s7 > input[type=month] { max-width: 340px; }
 
   /* ---------- desktop dashboard: numbers strip + latest records ---------- */
-  .dsk #dskStats { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; margin: 6px 0 16px; }
+  .dsk #dskStats { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; margin: 2px 0 12px; }
   .dsk #dskStats .st {
-    display: flex; flex-direction: column; gap: 7px; padding: 16px 18px; border-radius: 18px;
+    display: flex; flex-direction: column; gap: 5px; padding: 13px 16px; border-radius: 18px;
     background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.10);
     -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
   }
   .dsk #dskStats .st { text-align: right; }
-  .dsk #dskStats .st b { font-size: 27px; line-height: 1; font-weight: 800; color: var(--y); }
+  .dsk #dskStats .st b { font-size: 25px; line-height: 1; font-weight: 800; color: var(--y); }
   .dsk #dskStats .st span { font-size: 13px; color: var(--m); }
   .dsk #dskStats .st em { font-style: normal; font-size: 11.5px; color: var(--m); opacity: .75; }
   .dsk #dskRecs {
-    margin-top: 18px; padding: 16px 18px 10px; border-radius: 20px;
+    margin-top: 14px; padding: 14px 18px 8px; border-radius: 20px;
     background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.10);
     -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
   }
-  .dsk #dskRecs .dsHead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+  .dsk #dskRecs .dsHead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
   .dsk #dskRecs h3 { margin: 0; font-size: 16px; font-weight: 800; }
   .dsk #dskRecs .dsHead span { font-size: 12px; color: var(--m); }
   .dsk #dskRecs table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-  .dsk #dskRecs th { text-align: right; font-weight: 600; font-size: 12px; color: var(--m); padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,.12); white-space: nowrap; }
-  .dsk #dskRecs td { padding: 10px; border-bottom: 1px solid rgba(255,255,255,.06); }
+  .dsk #dskRecs th { text-align: right; font-weight: 600; font-size: 12px; color: var(--m); padding: 7px 10px; border-bottom: 1px solid rgba(255,255,255,.12); white-space: nowrap; }
+  .dsk #dskRecs td { padding: 7px 10px; border-bottom: 1px solid rgba(255,255,255,.06); }
   .dsk #dskRecs td.n { font-weight: 700; color: var(--y); }
   .dsk #dskRecs td.dim { color: var(--m); }
   .dsk #dskRecs tbody tr:last-child td { border-bottom: none; }
