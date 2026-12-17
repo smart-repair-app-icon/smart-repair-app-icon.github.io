@@ -79,6 +79,13 @@
   .dsk #pvb .closing, .dsk #salBody .closing, .dsk #sList .srow.big, .dsk #pvb .srow.big,
   .dsk #pvb .cnt, .dsk #salBody .cnt, .dsk #sList .cnt, .dsk #sTot, .dsk #aCnt { grid-column: 1 / -1; }
 
+  /* buttons and error lines that live inside a list span the whole row */
+  .dsk #aList > button, .dsk #list > button, .dsk #pList > button, .dsk #cList > button,
+  .dsk #sList > button, .dsk #fdList > button, .dsk #apList > button {
+    grid-column: 1 / -1; width: auto; justify-self: start; margin: 0;
+  }
+  .dsk #aList > .err, .dsk #list > .err, .dsk #sList > .err { grid-column: 1 / -1; }
+
   /* ---------- wide screens that hold their own layout ---------- */
   .dsk #s7 > input[type=month], .dsk #s9 > select, .dsk #s9 > input[type=date] { max-width: 320px; }
   .dsk #s10 select, .dsk #s11 select { max-width: 420px; }
