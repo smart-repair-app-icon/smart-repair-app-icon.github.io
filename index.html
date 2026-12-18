@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261218d"><meta name="ver" content="V5.17">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261218e"><meta name="ver" content="V5.18">
 <script>(function(){try{var m=document.querySelector('meta[name=build]').content;function chk(){fetch(location.pathname+'?c='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="build" content="([^"]+)"/);if(x&&x[1]!==m&&sessionStorage.getItem('smart_rl')!==x[1]){sessionStorage.setItem('smart_rl',x[1]);location.replace(location.pathname+'?v='+x[1]+'&t='+Date.now())}}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});window.addEventListener('pageshow',function(e){if(e.persisted)chk()});window.addEventListener('focus',chk);document.addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.id='bld';d.textContent=document.querySelector('meta[name=ver]').content;d.style.cssText='display:block;margin:18px 0 0;text-align:center;font-size:14px;color:#c8d0cc;opacity:.9;direction:rtl';document.body.style.paddingBottom='calc(env(safe-area-inset-bottom,0px) + 80px)';document.body.appendChild(d)})}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>SMART</title>
@@ -677,7 +677,7 @@ if(!r.ok){$('shErr').textContent=r.msg||'حصلت مشكلة';return}
 tkSheetClose();
 var sv=sup;if(sv&&SUPS.map(nrm).indexOf(nrm(sv))<0)SUPS.unshift(sv);
 $('tkListWrap').style.display='none';$('t17Blk').style.display='block';
-tkFill('t17',{tk:row.tk,cus:row.cus,ph:row.ph,ph2:row.ph2},tkMsgOut(row.cus,del));
+tkFill('t17',{tk:row.tk,cus:row.cus,ph:r.ph,ph2:r.ph2},tkMsgOut(row.cus,del));
 $('t17ok').style.display='block';
 window.scrollTo(0,0);cheer();
 },function(){$('shErr').textContent='مشكلة في الاتصال، جرب تاني'});
