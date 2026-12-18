@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261218j"><meta name="ver" content="V5.23">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261218k"><meta name="ver" content="V5.24">
 <script>(function(){try{var m=document.querySelector('meta[name=build]').content;function chk(){fetch(location.pathname+'?c='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="build" content="([^"]+)"/);if(x&&x[1]!==m&&sessionStorage.getItem('smart_rl')!==x[1]){sessionStorage.setItem('smart_rl',x[1]);location.replace(location.pathname+'?v='+x[1]+'&t='+Date.now())}}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});window.addEventListener('pageshow',function(e){if(e.persisted)chk()});window.addEventListener('focus',chk);document.addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.id='bld';d.textContent=document.querySelector('meta[name=ver]').content;d.style.cssText='display:block;margin:18px 0 0;text-align:center;font-size:14px;color:#c8d0cc;opacity:.9;direction:rtl';document.body.style.paddingBottom='calc(env(safe-area-inset-bottom,0px) + 80px)';document.body.appendChild(d)})}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>SMART</title>
@@ -445,6 +445,7 @@ g[k].r.forEach(function(h){det.push(h)});
 cards.push({k:k,s:bal,sub:g[k].r.length+' في '+rngName+' · مشتريات '+(tb[k]||0)+' · مدفوع '+(tp[k]||0),det:det})});
 ST.forEach(function(s){if(!s.ok){warn.push('كشف '+s.name+': تعذر التحميل، المعروض من التسجيلات');return}
 var sp=0,pd=0,n=0,det=[];if(all&&s.open)det.push(LN+'رصيد مرحل: '+s.open+'</div>');
+if(s.mine)det.push(LN+'في تسجيلاتنا (كل الفترة): مشتريات '+s.mine.b+' · مدفوع '+s.mine.p+' · متبقي '+s.mine.bal+'</div>');
 s.rows.forEach(function(x){if(!inR(x.t))return;n++;if(x.k=='b')sp+=x.amt;else if(x.k=='r')sp-=x.amt;else pd+=x.amt;
 det.push(LN+esc(x.k=='r'?'مرتجع/خصم: '+(x.note||x.ty):x.k=='p'?'سداد'+(x.note?' - '+x.note:''):(x.ty=='إضافة'?'دليفري'+(x.note?' - '+x.note:''):(x.note||x.ty)))+'<br>'+fd(x.t)+' · '+(x.k=='r'?'-':'')+x.amt+'</div>')});
 if(!n)det.push(LN+'مفيش حركة في الفترة دي</div>');
@@ -777,6 +778,7 @@ h+=r.rows.length?r.rows.map(function(x){return '<div class="item"><div class="to
 $('pvb').innerHTML=h;
 },function(){$('pve').textContent='مشكلة في الاتصال'})}
 };
+window.pmi=pmi;
 })();
 </script>
 <script>(function(){var RE=/\b([01]\d|2[0-3]):([0-5]\d)\b/g;function cv(s){return s.replace(RE,function(m,h,mi){h=+h%12;if(!h)h=12;return(h<10?'0':'')+h+':'+mi})}var SK=/^(SCRIPT|STYLE|TEXTAREA|INPUT|SELECT|OPTION)$/;function walk(n){if(n.nodeType==3){var p=n.parentNode;if(p&&SK.test(p.nodeName))return;var v=n.nodeValue,w=cv(v);if(w!==v)n.nodeValue=w;return}if(n.nodeType==1&&!SK.test(n.nodeName)){for(var c=n.firstChild;c;c=c.nextSibling)walk(c)}}try{new MutationObserver(function(ms){ms.forEach(function(m){if(m.type=='characterData')walk(m.target);else m.addedNodes.forEach(walk)})}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});walk(document.body)}catch(e){}})();
