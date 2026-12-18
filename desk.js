@@ -150,7 +150,7 @@
         wrap.className = 'fld';
         wrap.appendChild(el);
         if (nx && nx.parentNode === sc &&
-            (nx.tagName === 'INPUT' || nx.tagName === 'SELECT' || nx.classList.contains('cb'))) {
+            (nx.tagName === 'INPUT' || nx.tagName === 'SELECT' || nx.classList.contains('cb') || nx.classList.contains('pmw'))) {
           wrap.appendChild(nx);
         }
         grid.appendChild(wrap);
