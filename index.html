@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261218i"><meta name="ver" content="V5.22">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261218j"><meta name="ver" content="V5.23">
 <script>(function(){try{var m=document.querySelector('meta[name=build]').content;function chk(){fetch(location.pathname+'?c='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="build" content="([^"]+)"/);if(x&&x[1]!==m&&sessionStorage.getItem('smart_rl')!==x[1]){sessionStorage.setItem('smart_rl',x[1]);location.replace(location.pathname+'?v='+x[1]+'&t='+Date.now())}}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});window.addEventListener('pageshow',function(e){if(e.persisted)chk()});window.addEventListener('focus',chk);document.addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.id='bld';d.textContent=document.querySelector('meta[name=ver]').content;d.style.cssText='display:block;margin:18px 0 0;text-align:center;font-size:14px;color:#c8d0cc;opacity:.9;direction:rtl';document.body.style.paddingBottom='calc(env(safe-area-inset-bottom,0px) + 80px)';document.body.appendChild(d)})}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>SMART</title>
@@ -428,26 +428,31 @@ ST.forEach(function(s){(s.rows||[]).forEach(function(x){ms[x.t.slice(0,7)]=1})})
 ms[tdy().slice(0,7)]=1;
 $('sM').innerHTML=Object.keys(ms).sort().reverse().map(function(m){return '<option value="'+m+'">'+m+'</option>'}).join('');
 $('sMode').value='d';$('sD').value=tdy();supMode()},function(){$('e9').textContent='مشكلة في الاتصال'})}
-function supDraw(){var g={},cards=[],warn=[],tot=0,all=$('sMode').value=='a',LN='<div class="nums" style="border-bottom:1px solid var(--line);padding:6px 0">';
+function supDraw(){var g={},cards=[],warn=[],all=$('sMode').value=='a',md=$('sMode').value;
+var rngName=all?'كل العمليات':(md=='d'?'عمليات اليوم':'عمليات الشهر');
+var LN='<div class="nums" style="border-bottom:1px solid var(--line);padding:6px 0">';
 SR.forEach(function(x){if(!inR(x.t))return;var k=x.sup||'بدون مورد',v=parseFloat(x.part)||0;(g[k]=g[k]||{s:0,r:[]});g[k].s+=v;g[k].r.push(LN+esc(x.dev)+' - '+esc(x.flt)+'<br>'+fd(x.t)+' · '+esc(x.br)+' · '+esc(x.part===''?'-':x.part)+'</div>')});
 var tb={},tp={};SR.forEach(function(x){var k=x.sup||'بدون مورد';tb[k]=(tb[k]||0)+(parseFloat(x.part)||0)});
 SP.forEach(function(p){tp[p.sup]=(tp[p.sup]||0)+(parseFloat(p.amt)||0)});
 SP.forEach(function(p){if(inR(p.t.slice(0,10))&&!g[p.sup])g[p.sup]={s:0,r:[]}});
+var owed=0,seenK={};Object.keys(tb).concat(Object.keys(tp)).forEach(function(k){if(seenK[k])return;seenK[k]=1;owed+=(tb[k]||0)-(tp[k]||0)});
 SPC=[];
 Object.keys(g).forEach(function(k){var ci=SPC.length;SPC.push(k);var bal=(tb[k]||0)-(tp[k]||0);
 var det=[LN+'<b>المتبقي: '+bal+'</b> (مشتريات '+(tb[k]||0)+' - مدفوع '+(tp[k]||0)+')<div style="margin-top:8px"><button class="ghost" style="width:auto;padding:8px 12px;margin:4px 2px;font-size:15px;display:inline-block" onclick="spPay('+ci+',0)">دفعت جزء</button> <button class="ghost" style="width:auto;padding:8px 12px;margin:4px 2px;font-size:15px;display:inline-block" onclick="spPay('+ci+',1)">دفعت الكل ('+bal+')</button></div></div>'];
 SP.forEach(function(p){if(p.sup!==k)return;det.push(LN+'دفعة: <b>'+p.amt+'</b>'+(p.note?' - '+esc(p.note):'')+'<br>'+esc(p.t)+' <button class="ghost" style="width:auto;padding:8px 12px;margin:4px 2px;font-size:15px;display:inline-block" onclick="spEd(\''+p.id+'\','+p.amt+')">تعديل</button> <button class="ghost" style="width:auto;padding:8px 12px;margin:4px 2px;font-size:15px;display:inline-block" id="sd'+p.id+'" onclick="spDel(\''+p.id+'\')">مسح</button></div>')});
+if(g[k].r.length)det.push('<div class="cnt" style="margin:8px 0 0;font-size:11px">'+rngName+' ('+g[k].r.length+')</div>');
 g[k].r.forEach(function(h){det.push(h)});
-cards.push({k:k,s:g[k].s,sub:g[k].r.length+' قطعة · المتبقي '+bal,det:det})});
+cards.push({k:k,s:bal,sub:g[k].r.length+' في '+rngName+' · مشتريات '+(tb[k]||0)+' · مدفوع '+(tp[k]||0),det:det})});
 ST.forEach(function(s){if(!s.ok){warn.push('كشف '+s.name+': تعذر التحميل، المعروض من التسجيلات');return}
 var sp=0,pd=0,n=0,det=[];if(all&&s.open)det.push(LN+'رصيد مرحل: '+s.open+'</div>');
 s.rows.forEach(function(x){if(!inR(x.t))return;n++;if(x.k=='b')sp+=x.amt;else if(x.k=='r')sp-=x.amt;else pd+=x.amt;
 det.push(LN+esc(x.k=='r'?'مرتجع/خصم: '+(x.note||x.ty):x.k=='p'?'سداد'+(x.note?' - '+x.note:''):(x.ty=='إضافة'?'دليفري'+(x.note?' - '+x.note:''):(x.note||x.ty)))+'<br>'+fd(x.t)+' · '+(x.k=='r'?'-':'')+x.amt+'</div>')});
 if(!n)det.push(LN+'مفيش حركة في الفترة دي</div>');
-cards.push({k:s.name,s:sp,sub:'مدفوع '+pd+' · المتبقي عليك (الإجمالي) '+s.bal+(s.unk?' · '+s.unk+' حركة غير محسوبة':''),det:det})});
-cards.sort(function(a,b){return b.s-a.s});cards.forEach(function(c){tot+=c.s});
+owed+=Number(s.bal)||0;
+cards.push({k:s.name,s:s.bal,sub:'من كشف المورد · مدفوع '+pd+' · المتبقي عليك '+s.bal+(s.unk?' · '+s.unk+' حركة غير محسوبة':''),det:det})});
+cards.sort(function(a,b){return b.s-a.s});
 $('e9').textContent=warn.join(' | ');
-$('sTot').textContent=cards.length?'الإجمالي: '+tot:'';
+$('sTot').textContent=cards.length?('إجمالي المتبقي للموردين: '+owed+' جنيه'):'';
 $('sList').innerHTML=cards.length?cards.map(function(c){return '<div class="item" onclick="var d=this.nextSibling;d.style.display=d.style.display==\'block\'?\'none\':\'block\'"><div class="top"><span>'+esc(c.k)+'</span><span class="dt">'+c.s+'</span></div><div class="nums">'+c.sub+'</div></div><div style="display:none;margin:0 8px 10px">'+c.det.join('')+'</div>'}).join(''):'<div class="nums" style="text-align:center">مفيش تسجيلات في الفترة دي</div>'}
 
 function supReload(){run('ownerSuppliers',[U.n,U.p],function(r){if(r&&r.ok){SR=r.rows;ST=r.st||[];SP=r.pays||[];supDraw()}else alert('حصلت مشكلة')},function(){alert('مشكلة في الاتصال')})}
