@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261218f"><meta name="ver" content="V5.19">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261218g"><meta name="ver" content="V5.20">
 <script>(function(){try{var m=document.querySelector('meta[name=build]').content;function chk(){fetch(location.pathname+'?c='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="build" content="([^"]+)"/);if(x&&x[1]!==m&&sessionStorage.getItem('smart_rl')!==x[1]){sessionStorage.setItem('smart_rl',x[1]);location.replace(location.pathname+'?v='+x[1]+'&t='+Date.now())}}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});window.addEventListener('pageshow',function(e){if(e.persisted)chk()});window.addEventListener('focus',chk);document.addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.id='bld';d.textContent=document.querySelector('meta[name=ver]').content;d.style.cssText='display:block;margin:18px 0 0;text-align:center;font-size:14px;color:#c8d0cc;opacity:.9;direction:rtl';document.body.style.paddingBottom='calc(env(safe-area-inset-bottom,0px) + 80px)';document.body.appendChild(d)})}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>SMART</title>
@@ -300,7 +300,7 @@ run('checkLogin',[n,p],function(r){
 $('b1').disabled=false;
 if(!r.ok){rmClear();$('e1').textContent='الاسم أو الرقم السري غلط';return}
 if(r.partner){U.n=n;U.p=p;U.own=false;U.part=true;rmSave2(n,p);PV.open(r);return}
-U.n=n;U.p=p;rmSave2(n,p);SUPS=mergeSups(r.suppliers||[]);$('hello').textContent='أهلاً '+r.name;
+U.n=n;U.p=p;rmSave2(n,p);SUPS=mergeSups(r.suppliers||[]);$('hello').textContent='أهلاً '+r.name;U.brs=r.branches||[];
 $('brs').innerHTML='';
 r.branches.forEach(function(b){var x=document.createElement('button');x.className='branch';x.textContent=b;x.onclick=function(){pick(b)};$('brs').appendChild(x)});
 $('ownBtn').style.display=r.isOwner?'block':'none';pushShow_(true);$('allBtn').style.display=r.isOwner?'block':'none';$('supBtn').style.display=r.isOwner?'block':'none';$('mineBtn').style.display=r.isOwner?'none':'';Array.prototype.forEach.call(document.querySelectorAll('button[onclick^="sal("]'),function(b){b.style.display=r.isOwner?'none':''});var ob=$('ownerBtn');ob.style.display=(r.ownerUrl&&ob.parentNode.id=='o1')?'block':'none';ob.onclick=function(){var w=window.open(r.ownerUrl,'_blank');if(!w){try{window.top.location.href=r.ownerUrl}catch(e){location.href=r.ownerUrl}}};
@@ -596,6 +596,8 @@ var TK={tk:'',cus:'',ph:'',ph2:'',dev:'',flt:'',price:''};
 function tkDigits(s){return String(s||'').replace(/[^\d]/g,'')}
 function tkIntl(s){var d=tkDigits(s);if(!d)return '';if(d.indexOf('00')===0)d=d.slice(2);if(d.indexOf('20')===0&&d.length>=12)return d;if(d.charAt(0)==='0')return '20'+d.slice(1);if(d.length===10&&d.charAt(0)==='1')return '20'+d;return d}
 function tkBranchName(b){return b==='Stars'?'ستارز':(b==='AppleHub'?'أبل هب':b)}
+// لو الفرع مش متحدد وقت بناء الرسالة، نرجع لفرع صاحب الحساب نفسه
+function tkBr(){return U.br||((U.brs&&U.brs.length)?U.brs[0]:'')}
 function tkPhone(ph,ph2){return tkIntl(ph2)||tkIntl(ph)}
 function tk12(hm){var p=String(hm||'').split(':');if(p.length<2)return String(hm||'');var h=Number(p[0])%12;if(h===0)h=12;var m=String(p[1]).slice(0,2);return String(h)+':'+m}
 function tkAr(s){return String(s).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
@@ -603,15 +605,15 @@ function tkWhen(at){var p=String(at||'').split(' ');var d=p[0]||'',t=p[1]||'';re
 function tkMsgIn(nm,dev,flt,price,at){
 at=tkAr(tk12(at));
 var first=nm?String(nm).split(/\s+/)[0]:'';
-return 'أهلاً '+(first?first+' ':'')+'👋 استلمنا جهازك '+dev+' في فرع '+tkBranchName(U.br)+' الساعة '+at+'. العطل: '+flt+'.'+(price!==''&&price!=null?' السعر المتفق عليه '+price+' جنيه.':'')+' هنبلغك أول ما يخلص.';
+return 'أهلاً '+(first?first+' ':'')+'👋 استلمنا جهازك '+dev+' في فرع '+tkBranchName(tkBr())+' الساعة '+at+'. العطل: '+flt+'.'+(price!==''&&price!=null?' السعر المتفق عليه '+price+' جنيه.':'')+' هنبلغك أول ما يخلص.';
 }
 function tkMsgOut(nm,del){
 var first=nm?String(nm).split(/\s+/)[0]:'';
-return 'أهلاً '+(first?first+' ':'')+'👋 جهازك خلص وجاهز للاستلام في فرع '+tkBranchName(U.br)+'.'+(del!==''&&del!=null?' التكلفة '+del+' جنيه.':'')+' شكراً لثقتك في SMART.';
+return 'أهلاً '+(first?first+' ':'')+'👋 جهازك خلص وجاهز للاستلام في فرع '+tkBranchName(tkBr())+'.'+(del!==''&&del!=null?' التكلفة '+del+' جنيه.':'')+' شكراً لثقتك في SMART.';
 }
 function tkMsgReady(nm,price){
 var first=nm?String(nm).split(/\s+/)[0]:'';
-return 'أهلاً '+(first?first+' ':'')+'👋 جهازك خلص وجاهز للاستلام في فرع '+tkBranchName(U.br)+'.'+(price!==''&&price!=null?' التكلفة '+price+' جنيه.':'')+' شكراً لثقتك في SMART.';
+return 'أهلاً '+(first?first+' ':'')+'👋 جهازك خلص وجاهز للاستلام في فرع '+tkBranchName(tkBr())+'.'+(price!==''&&price!=null?' التكلفة '+price+' جنيه.':'')+' شكراً لثقتك في SMART.';
 }
 function tkMsgHand(nm,del){
 var first=nm?String(nm).split(/\s+/)[0]:'';
