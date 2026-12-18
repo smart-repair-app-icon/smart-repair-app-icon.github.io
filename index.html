@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261218d"><meta name="ver" content="V5.14">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261218d"><meta name="ver" content="V5.15">
 <script>(function(){try{var m=document.querySelector('meta[name=build]').content;function chk(){fetch(location.pathname+'?c='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="build" content="([^"]+)"/);if(x&&x[1]!==m&&sessionStorage.getItem('smart_rl')!==x[1]){sessionStorage.setItem('smart_rl',x[1]);location.replace(location.pathname+'?v='+x[1]+'&t='+Date.now())}}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});window.addEventListener('pageshow',function(e){if(e.persisted)chk()});window.addEventListener('focus',chk);document.addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.id='bld';d.textContent=document.querySelector('meta[name=ver]').content;d.style.cssText='display:block;margin:18px 0 0;text-align:center;font-size:14px;color:#c8d0cc;opacity:.9;direction:rtl';document.body.style.paddingBottom='calc(env(safe-area-inset-bottom,0px) + 80px)';document.body.appendChild(d)})}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>SMART</title>
@@ -583,7 +583,11 @@ function tkDigits(s){return String(s||'').replace(/[^\d]/g,'')}
 function tkIntl(s){var d=tkDigits(s);if(!d)return '';if(d.indexOf('00')===0)d=d.slice(2);if(d.indexOf('20')===0&&d.length>=12)return d;if(d.charAt(0)==='0')return '20'+d.slice(1);if(d.length===10&&d.charAt(0)==='1')return '20'+d;return d}
 function tkBranchName(b){return b==='Stars'?'ستارز':(b==='AppleHub'?'أبل هب':b)}
 function tkPhone(ph,ph2){return tkIntl(ph2)||tkIntl(ph)}
+function tk12(hm){var p=String(hm||'').split(':');if(p.length<2)return String(hm||'');var h=Number(p[0])%12;if(h===0)h=12;var m=String(p[1]).slice(0,2);return String(h)+':'+m}
+function tkAr(s){return String(s).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
+function tkWhen(at){var p=String(at||'').split(' ');var d=p[0]||'',t=p[1]||'';return d.replace(/(\d{4})-(\d{2})-(\d{2})/,'$3/$2/$1')+(t?' '+tkAr(tk12(t)):'')}
 function tkMsgIn(nm,dev,flt,price,at){
+at=tkAr(tk12(at));
 var first=nm?String(nm).split(/\s+/)[0]:'';
 return 'أهلاً '+(first?first+' ':'')+'👋 استلمنا جهازك '+dev+' في فرع '+tkBranchName(U.br)+' الساعة '+at+'. العطل: '+flt+'.'+(price!==''&&price!=null?' السعر المتفق عليه '+price+' جنيه.':'')+' هنبلغك أول ما يخلص.';
 }
@@ -642,14 +646,14 @@ return '<div class="item" style="cursor:pointer" onclick="tkSheetOpen(\''+esc(St
 }).join('');
 },function(){$('tkList').innerHTML='';$('e17').textContent='مشكلة في الاتصال'});
 }
-var SHTK=null;
+function tkRow(){try{return JSON.parse($('tkSheet').getAttribute('data-row')||'null')}catch(e){return null}}
 function tkSheetOpen(no){
 var row=null;
 run('openTickets',[U.n,U.p,U.br],function(r){
 if(!r.ok)return;
 r.rows.forEach(function(x){if(String(x.tk)===String(no))row=x});
 if(!row)return;
-SHTK=row;
+$('tkSheet').setAttribute('data-row',JSON.stringify(row));
 $('shTk').textContent='#'+row.tk;$('shNm').textContent=row.cus||'';
 $('shSub').textContent='العطل '+row.flt+' · المتفق عليه '+(row.price||'-');
 $('shPart').value='';$('shSup').value='';$('shDel').value=row.price||'';$('shPay').value='';
@@ -657,20 +661,20 @@ $('shErr').textContent='';$('shCancel').textContent='إلغاء التذكرة';
 $('tkSheet').style.display='block';
 },function(){});
 }
-function tkSheetClose(){$('tkSheet').style.display='none';SHTK=null}
+function tkSheetClose(){$('tkSheet').style.display='none';$('tkSheet').removeAttribute('data-row')}
 function shSupSug(){var q=nrm($('shSup').value),box=$('shSupBox');var m=(SUPS||[]).filter(function(f){return !q||nrm(f).indexOf(q)>=0}).slice(0,8);box.innerHTML=m.map(function(f){return '<div onclick="shSupPick(this)">'+esc(f)+'</div>'}).join('');box.style.display=m.length?'block':'none'}
 function shSupPick(el){$('shSup').value=el.textContent;$('shSupBox').style.display='none'}
 function shSupTg(){var b=$('shSupBox');if(b.style.display==='block'){b.style.display='none';return}shSupSug()}
 function tkClose2(){
-if(!SHTK)return;
+var row=tkRow();if(!row)return;
 var part=$('shPart').value,sup=$('shSup').value.trim(),del=$('shDel').value,pay=$('shPay').value;
 if(del===''){$('shErr').textContent='اكتب التسليم';return}
 if(!pay){$('shErr').textContent='اختار طريقة الدفع';return}
 if(part!==''&&Number(part)>0&&!sup){$('shErr').textContent='اكتب اسم المورد';return}
 $('shErr').textContent='';
-run('closeTicket',[U.n,U.p,SHTK.tk,{part:part,sup:sup,del:del,pay:pay}],function(r){
+run('closeTicket',[U.n,U.p,row.tk,{part:part,sup:sup,del:del,pay:pay}],function(r){
 if(!r.ok){$('shErr').textContent=r.msg||'حصلت مشكلة';return}
-var row=SHTK;tkSheetClose();
+tkSheetClose();
 var sv=sup;if(sv&&SUPS.map(nrm).indexOf(nrm(sv))<0)SUPS.unshift(sv);
 $('tkListWrap').style.display='none';$('t17Blk').style.display='block';
 tkFill('t17',{tk:row.tk,cus:row.cus,ph:row.ph,ph2:row.ph2},tkMsgOut(row.cus,del));
@@ -679,9 +683,9 @@ window.scrollTo(0,0);cheer();
 },function(){$('shErr').textContent='مشكلة في الاتصال، جرب تاني'});
 }
 function tkCancelAsk(){
-if(!SHTK)return;
+var row=tkRow();if(!row)return;
 if($('shCancel').getAttribute('data-a')!=='1'){$('shCancel').setAttribute('data-a','1');$('shCancel').textContent='متأكد؟ اضغط تاني للإلغاء';return}
-run('cancelTicket',[U.n,U.p,SHTK.tk],function(r){
+run('cancelTicket',[U.n,U.p,row.tk],function(r){
 if(!r.ok){$('shErr').textContent=r.msg||'حصلت مشكلة';return}
 tkSheetClose();tkList();
 },function(){$('shErr').textContent='مشكلة في الاتصال، جرب تاني'});
