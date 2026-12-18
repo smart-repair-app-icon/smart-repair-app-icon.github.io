@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261218k"><meta name="ver" content="V5.24">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261218m"><meta name="ver" content="V5.25">
 <script>(function(){try{var m=document.querySelector('meta[name=build]').content;function chk(){fetch(location.pathname+'?c='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="build" content="([^"]+)"/);if(x&&x[1]!==m&&sessionStorage.getItem('smart_rl')!==x[1]){sessionStorage.setItem('smart_rl',x[1]);location.replace(location.pathname+'?v='+x[1]+'&t='+Date.now())}}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});window.addEventListener('pageshow',function(e){if(e.persisted)chk()});window.addEventListener('focus',chk);document.addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.id='bld';d.textContent=document.querySelector('meta[name=ver]').content;d.style.cssText='display:block;margin:18px 0 0;text-align:center;font-size:14px;color:#c8d0cc;opacity:.9;direction:rtl';document.body.style.paddingBottom='calc(env(safe-area-inset-bottom,0px) + 80px)';document.body.appendChild(d)})}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>SMART</title>
@@ -431,10 +431,11 @@ $('sMode').value='d';$('sD').value=tdy();supMode()},function(){$('e9').textConte
 function supDraw(){var g={},cards=[],warn=[],all=$('sMode').value=='a',md=$('sMode').value;
 var rngName=all?'كل العمليات':(md=='d'?'عمليات اليوم':'عمليات الشهر');
 var LN='<div class="nums" style="border-bottom:1px solid var(--line);padding:6px 0">';
-SR.forEach(function(x){if(!inR(x.t))return;var k=x.sup||'بدون مورد',v=parseFloat(x.part)||0;(g[k]=g[k]||{s:0,r:[]});g[k].s+=v;g[k].r.push(LN+esc(x.dev)+' - '+esc(x.flt)+'<br>'+fd(x.t)+' · '+esc(x.br)+' · '+esc(x.part===''?'-':x.part)+'</div>')});
-var tb={},tp={};SR.forEach(function(x){var k=x.sup||'بدون مورد';tb[k]=(tb[k]||0)+(parseFloat(x.part)||0)});
-SP.forEach(function(p){tp[p.sup]=(tp[p.sup]||0)+(parseFloat(p.amt)||0)});
-SP.forEach(function(p){if(inR(p.t.slice(0,10))&&!g[p.sup])g[p.sup]={s:0,r:[]}});
+var skipS={};ST.forEach(function(s){if(s.ok)skipS[s.name]=1});
+SR.forEach(function(x){if(!inR(x.t))return;var k=x.sup||'بدون مورد';if(skipS[k])return;var v=parseFloat(x.part)||0;(g[k]=g[k]||{s:0,r:[]});g[k].s+=v;g[k].r.push(LN+esc(x.dev)+' - '+esc(x.flt)+'<br>'+fd(x.t)+' · '+esc(x.br)+' · '+esc(x.part===''?'-':x.part)+'</div>')});
+var tb={},tp={};SR.forEach(function(x){var k=x.sup||'بدون مورد';if(skipS[k])return;tb[k]=(tb[k]||0)+(parseFloat(x.part)||0)});
+SP.forEach(function(p){if(skipS[p.sup])return;tp[p.sup]=(tp[p.sup]||0)+(parseFloat(p.amt)||0)});
+SP.forEach(function(p){if(skipS[p.sup])return;if(inR(p.t.slice(0,10))&&!g[p.sup])g[p.sup]={s:0,r:[]}});
 var owed=0,seenK={};Object.keys(tb).concat(Object.keys(tp)).forEach(function(k){if(seenK[k])return;seenK[k]=1;owed+=(tb[k]||0)-(tp[k]||0)});
 SPC=[];
 Object.keys(g).forEach(function(k){var ci=SPC.length;SPC.push(k);var bal=(tb[k]||0)-(tp[k]||0);
