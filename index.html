@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261218g"><meta name="ver" content="V5.20">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261218i"><meta name="ver" content="V5.22">
 <script>(function(){try{var m=document.querySelector('meta[name=build]').content;function chk(){fetch(location.pathname+'?c='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="build" content="([^"]+)"/);if(x&&x[1]!==m&&sessionStorage.getItem('smart_rl')!==x[1]){sessionStorage.setItem('smart_rl',x[1]);location.replace(location.pathname+'?v='+x[1]+'&t='+Date.now())}}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});window.addEventListener('pageshow',function(e){if(e.persisted)chk()});window.addEventListener('focus',chk);document.addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.id='bld';d.textContent=document.querySelector('meta[name=ver]').content;d.style.cssText='display:block;margin:18px 0 0;text-align:center;font-size:14px;color:#c8d0cc;opacity:.9;direction:rtl';document.body.style.paddingBottom='calc(env(safe-area-inset-bottom,0px) + 80px)';document.body.appendChild(d)})}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>SMART</title>
@@ -617,7 +617,7 @@ return 'أهلاً '+(first?first+' ':'')+'👋 جهازك خلص وجاهز ل�
 }
 function tkMsgHand(nm,del){
 var first=nm?String(nm).split(/\s+/)[0]:'';
-return 'أهلاً '+(first?first+' ':'')+'👋 شكراً لتعاملك مع SMART، جهازك اتسلّم النهاردة.'+(del!==''&&del!=null?' التكلفة '+del+' جنيه.':'')+' لو ظهرت أي مشكلة في نفس الإصلاح كلمنا على نفس الرقم.';
+return 'أهلاً '+(first?first+' ':'')+'👋 شكراً لتعاملك مع SMART، جهازك اتسلّم النهاردة.'+(del!==''&&del!=null?' التكلفة '+del+' جنيه.':'');
 }
 function tkLinks(p,ph,ph2,msg){
 var num=tkPhone(ph,ph2);
@@ -812,7 +812,7 @@ $('chatBody').scrollTop=$('chatBody').scrollHeight;
 if(CHNEW){var c=0;CHL.forEach(function(m){if(m.id>CHNEW&&m.n!==U.n)c++});var cb=$('chatCnt');if(cb){if(c){cb.textContent=c+' جديد';cb.style.display='inline-block'}else cb.style.display='none'}}
 }
 function chatSeen(){if(CHL.length){CHSEEN=CHL[CHL.length-1].id;localStorage.setItem('chatSeen',CHSEEN)}var b=$('chatBadge');if(b)b.style.display='none'}
-function chatBadge(){run('chatFetch',[U.n,U.p,''],function(r){if(!r||!r.ok)return;var c=0;(r.msgs||[]).forEach(function(m){if(m.id>CHSEEN&&m.n!==U.n)c++});var b=$('chatBadge');if(!b)return;if(c){b.textContent=c>9?'9+':String(c);b.style.display='inline-block'}else b.style.display='none'},function(){})}
+function chatBadge(){run('chatFetch',[U.n,U.p,''],function(r){if(!r||!r.ok)return;var c=0,sn=r.seen||{};(r.msgs||[]).forEach(function(m){if(m.n!==U.n&&!(sn[m.id]&&sn[m.id][U.n]))c++});var b=$('chatBadge');if(!b)return;if(c){b.textContent=c>9?'9+':String(c);b.style.display='inline-block'}else b.style.display='none'},function(){})}
 function chatLoad(){
 var since=CHL.length?CHL[CHL.length-1].id:'';
 run('chatFetch',[U.n,U.p,since,1],function(r){
