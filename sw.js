@@ -20,7 +20,7 @@ self.addEventListener('push', function (e) {
 });
 self.addEventListener('notificationclick', function (e) {
   e.notification.close();
-  var ap = e.notification.data && e.notification.data.a, u = self.registration.scope + (ap ? '#appr' : '');
+  var ap = e.notification.data && e.notification.data.a, u = self.registration.scope + (ap ? '#appr' : '#feed');
   e.waitUntil(clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (l) {
     for (var i = 0; i < l.length; i++) {
       if ('focus' in l[i]) { l[i].focus(); if (ap && l[i].navigate) return l[i].navigate(u); return; }
