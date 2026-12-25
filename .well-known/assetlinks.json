@@ -3,6 +3,6 @@
       "target": {
         "namespace": "android_app",
         "package_name": "io.github.smart_repair_app_icon.twa",
-        "sha256_cert_fingerprints": ["80:FF:DE:C9:FB:C0:5F:CE:3E:52:65:AA:15:9E:22:31:18:58:9B:05:FD:A6:12:9E:19:59:EA:D0:7E:38:46:ED"]
+        "sha256_cert_fingerprints": ["80:FF:DE:C9:FB:C0:5F:CE:3E:52:65:AA:15:9E:22:31:18:58:9B:05:FD:A6:12:9E:19:59:EA:D0:7E:38:46:ED", "66:F9:4A:EF:B2:B1:5E:7B:C0:5B:47:CF:A2:1F:C7:58:44:B2:37:42:73:26:5C:39:73:F8:5F:BE:17:76:7B:4C"]
       }
     }]
