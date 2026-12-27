@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261225b"><meta name="ver" content="V5.29">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261226c"><meta name="ver" content="V5.30">
 <script>(function(){try{var m=document.querySelector('meta[name=build]').content;function chk(){fetch(location.pathname+'?c='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="build" content="([^"]+)"/);if(x&&x[1]!==m&&sessionStorage.getItem('smart_rl')!==x[1]){sessionStorage.setItem('smart_rl',x[1]);location.replace(location.pathname+'?v='+x[1]+'&t='+Date.now())}}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});window.addEventListener('pageshow',function(e){if(e.persisted)chk()});window.addEventListener('focus',chk);document.addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.id='bld';d.textContent=document.querySelector('meta[name=ver]').content;d.style.cssText='display:block;margin:18px 0 0;text-align:center;font-size:14px;color:#c8d0cc;opacity:.9;direction:rtl';document.body.style.paddingBottom='calc(env(safe-area-inset-bottom,0px) + 80px)';document.body.appendChild(d)})}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>SMART</title>
@@ -112,7 +112,15 @@ animation:splUp .55s ease both}
 <button id="apprBtn" class="branch" style="display:none;border-color:#35c76a;color:#35c76a" onclick="apprOpen()">اعتماد الحضور <span id="apprBadge" style="display:none;background:#ff3b30;color:#fff;border-radius:12px;padding:2px 9px;font-size:14px;margin-right:6px"></span></button>
 <button id="ownBtn" class="branch" style="display:none;border-color:var(--y);color:var(--y)" onclick="openOwner()">لوحة المالك</button>
 <button id="supBtn" class="branch" style="display:none;border-color:var(--y);color:var(--y)" onclick="supAcc()">حساب الموردين</button>
+<button id="camBtn" class="branch" style="display:none;border-color:var(--y);color:var(--y)" onclick="camsOpen()">الكاميرات</button>
 <button class="ghost" style="color:#ff5a4d;border-color:#ff5a4d;background:rgba(255,90,77,.12)" onclick="logout()">خروج</button>
+</div>
+<div id="s18" class="screen">
+<div class="row" style="color:var(--m)">الكاميرات</div>
+<button class="branch" onclick="camGo('home')">البيت</button>
+<button class="branch" onclick="camGo('stars')">ستارز</button>
+<button class="branch" onclick="camGo('hub')">ابل هب</button>
+<div id="e18" class="row" style="color:var(--m);margin-top:12px;line-height:1.6"></div>
 </div>
 <div id="pvs" class="screen">
 <div class="hi" id="pvt"></div>
@@ -275,7 +283,7 @@ function supTg(){var b=$('supBox');if(b.style.display=='block')b.style.display='
 document.addEventListener('click',function(e){if(!e.target.closest('.cb')){$('sug').style.display=$('supBox').style.display='none';['cbrBox','cmoBox','cptBox'].forEach(function(z){var cb=$(z);if(cb)cb.style.display='none'})}});
 var U={n:'',p:'',br:''};
 function $(i){return document.getElementById(i)}
-var BK={s16:'s17',s17:'s3',s15:'s2',s14:'s10',s13:'s2',s12:'s2',sE:'s8',s11:'s2',s10:'s2',s9:'s2',s8:'s3',s3:'s2',s5:'s2',s4:'s3',s6:'s3',s7:1};
+var BK={s18:'s2',s16:'s17',s17:'s3',s15:'s2',s14:'s10',s13:'s2',s12:'s2',sE:'s8',s11:'s2',s10:'s2',s9:'s2',s8:'s3',s3:'s2',s5:'s2',s4:'s3',s6:'s3',s7:1};
 var HNAV=false;function go(s){var sh0=$('tkSheet');if(sh0)sh0.style.display='none';U.cur=s;document.querySelectorAll('.screen').forEach(function(x){x.className='screen'+(x.id==s?' on':'')});$('bk').style.display=BK[s]?'block':'none';window.scrollTo(0,0);if(!HNAV){try{if(history.state&&history.state.sc)history.pushState({sc:s},'');else history.replaceState({sc:s},'')}catch(e){}}}
 function back(){if(history.state&&history.state.sc){try{history.back();return}catch(e){}}var t=BK[U.cur];go(t===1?(U.back||'s3'):t)}window.addEventListener('popstate',function(e){var s2=e.state&&e.state.sc;if(!s2)return;HNAV=true;try{go(s2)}finally{HNAV=false}});
 var SND=(function(){var c=null,on=true;try{on=localStorage.getItem('smart_snd')!=='0'}catch(e){}
@@ -303,7 +311,7 @@ if(r.partner){U.n=n;U.p=p;U.own=false;U.part=true;rmSave2(n,p);PV.open(r);return
 U.n=n;U.p=p;rmSave2(n,p);SUPS=mergeSups(r.suppliers||[]);$('hello').textContent='أهلاً '+r.name;U.brs=r.branches||[];
 $('brs').innerHTML='';
 r.branches.forEach(function(b){var x=document.createElement('button');x.className='branch';x.textContent=b;x.onclick=function(){pick(b)};$('brs').appendChild(x)});
-$('ownBtn').style.display=r.isOwner?'block':'none';pushShow_(true);$('allBtn').style.display=r.isOwner?'block':'none';$('supBtn').style.display=r.isOwner?'block':'none';$('mineBtn').style.display=r.isOwner?'none':'';Array.prototype.forEach.call(document.querySelectorAll('button[onclick^="sal("]'),function(b){b.style.display=r.isOwner?'none':''});var ob=$('ownerBtn');ob.style.display=(r.ownerUrl&&ob.parentNode.id=='o1')?'block':'none';ob.onclick=function(){var w=window.open(r.ownerUrl,'_blank');if(!w){try{window.top.location.href=r.ownerUrl}catch(e){location.href=r.ownerUrl}}};
+$('ownBtn').style.display=r.isOwner?'block':'none';pushShow_(true);$('allBtn').style.display=r.isOwner?'block':'none';$('supBtn').style.display=r.isOwner?'block':'none';$('camBtn').style.display=r.isOwner?'block':'none';$('mineBtn').style.display=r.isOwner?'none':'';Array.prototype.forEach.call(document.querySelectorAll('button[onclick^="sal("]'),function(b){b.style.display=r.isOwner?'none':''});var ob=$('ownerBtn');ob.style.display=(r.ownerUrl&&ob.parentNode.id=='o1')?'block':'none';ob.onclick=function(){var w=window.open(r.ownerUrl,'_blank');if(!w){try{window.top.location.href=r.ownerUrl}catch(e){location.href=r.ownerUrl}}};
 U.own=!!r.isOwner;go('s2');setTimeout(chatBadge,1200);if(!r.isOwner)shiftPre(r.branches);if(r.isOwner)apStart();else apStop();if(r.isOwner&&location.hash=='#appr')setTimeout(function(){apprOpen()},400);if(r.isOwner&&location.hash=='#feed')setTimeout(function(){feedOpen()},400);
 },function(m){$('b1').disabled=false;$('e1').textContent='مشكلة في الاتصال، جرب تاني'});
 }
@@ -421,6 +429,12 @@ var SR=[],ST=[],SP=[],SPC=[];
 function tdy(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 function supMode(){var m=$('sMode').value;$('sD').parentNode.style.display=m=='d'?'flex':'none';$('sM').style.display=m=='m'?'block':'none';supDraw()}
 function inR(t){t=String(t);var m=$('sMode').value;return m=='a'||(m=='d'?t.slice(0,10)==$('sD').value:t.slice(0,7)==$('sM').value)}
+var CAMS_URL='https://www.hik-connect.com/views/login/index.html#/login';
+function camsOpen(){$('e18').textContent='';go('s18')}
+function camGo(b){
+if(b=='home'){var w=window.open(CAMS_URL,'_blank');if(!w){try{window.top.location.href=CAMS_URL}catch(e){location.href=CAMS_URL}}return}
+$('e18').textContent=(b=='stars'?'مفيش كاميرات متوصلة بفرع ستارز لسه':'مفيش كاميرات متوصلة بفرع ابل هب لسه');
+}
 function supAcc(){$('sList').innerHTML='';$('sTot').textContent='';$('e9').textContent='جاري التحميل...';go('s9');
 run('ownerSuppliers',[U.n,U.p],function(r){if(!r.ok){$('e9').textContent='حصلت مشكلة';return}
 SR=r.rows;ST=r.st||[];SP=r.pays||[];var ms={};SR.forEach(function(x){ms[String(x.t).slice(0,7)]=1});
