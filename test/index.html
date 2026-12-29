@@ -1169,6 +1169,12 @@ function tabShow(){
   tabMark(map[U.cur]||'');
 }
 setTimeout(tabShow,600);
+setInterval(function(){
+  try{
+    if(window.U&&U.n&&U.cur==='s2'&&(!U.own||location.hash==='#staffhome')&&!ALLOW_S2){__go0('s20');hHi();hLoad()}
+    tabShow();
+  }catch(e){}
+},900);
 
 /* ===== staff home (native 2.58 arrangement) ===== */
 var ALLOW_S2=false, __go0=window.go;
