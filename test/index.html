@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261226c"><meta name="ver" content="V6.01-test">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261226c"><meta name="ver" content="V6.02-test">
 <script>(function(){try{var m=document.querySelector('meta[name=build]').content;function chk(){fetch(location.pathname+'?c='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="build" content="([^"]+)"/);if(x&&x[1]!==m&&sessionStorage.getItem('smart_rl')!==x[1]){sessionStorage.setItem('smart_rl',x[1]);location.replace(location.pathname+'?v='+x[1]+'&t='+Date.now())}}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});window.addEventListener('pageshow',function(e){if(e.persisted)chk()});window.addEventListener('focus',chk);document.addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.id='bld';d.textContent=document.querySelector('meta[name=ver]').content;d.style.cssText='display:block;margin:18px 0 0;text-align:center;font-size:14px;color:#c8d0cc;opacity:.9;direction:rtl';document.body.style.paddingBottom='calc(env(safe-area-inset-bottom,0px) + 80px)';document.body.appendChild(d)})}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>SMART</title>
@@ -176,7 +176,7 @@ animation:splUp .55s ease both}
 </div>
 <div id="s7" class="screen">
 <div class="hdt"></div>
-<label>الشهر</label><input id="mon" type="month" onchange="sal()">
+<div class="myrow"><button type="button" id="salM" class="mybtn" onclick="salPick('m')"></button><button type="button" id="salY" class="mybtn" onclick="salPick('y')"></button></div><input id="mon" type="month" onchange="sal()" style="display:none">
 <div id="salBody"></div>
 <div class="err" id="e7"></div>
 </div>
@@ -1060,6 +1060,19 @@ body:has(#s1.on) .logo{display:block!important;width:140px;margin:2px auto 4px}
 #bellBtn svg{width:26px;height:26px;display:block;margin:2px auto 0}
 #bellBadge{top:1px!important;left:1px!important;right:auto!important;min-width:15px!important;height:15px!important;border-radius:8px!important;background:#F7C331!important;color:#12171A!important;font-size:9.5px!important;line-height:15px!important;padding:0 3px!important;font-weight:700!important;box-shadow:0 0 0 2px #191D1F!important}
 
+/* ===== FIX1: native month/year + native pay chips ===== */
+#s2 #partsBtn,#s2 #compatBtn,#s2 #chatBtn{display:none!important}
+#s7 .myrow{display:flex;gap:8px;margin-top:14px}
+#s7 .mybtn{flex:1;height:48px;box-sizing:border-box;margin:0!important;padding:0 14px!important;border-radius:20px!important;background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.18)!important;color:#E9EDEC!important;font-size:17px!important;font-weight:700!important;box-shadow:none!important;display:flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;line-height:1}
+#s7 .mybtn::after{content:"";width:12px;height:8px;background:#9AA5A0;clip-path:polygon(0 0,100% 0,50% 100%);flex:0 0 auto}
+#s7 #salBody{margin-top:4px}
+#s3 .payrow{display:flex;gap:8px;margin-top:6px}
+#s3 .paych{flex:1;height:48px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;background:#1A1E21;border:1px solid #262B2F;color:#E9EDEC;font-size:12.5px;font-weight:700;padding:0;margin:0!important;box-shadow:none!important;font-family:inherit;line-height:1}
+#s3 .paych img{height:16px;display:block}
+#s3 .paych:nth-child(2) img{height:22px}
+#s3 .paych.on{border:2px solid #F7C331}
+#s3 .paych:active{background:#1F2427}
+
 </style>
 <script>
 
@@ -1317,6 +1330,64 @@ if(typeof __go==='function'){window.go=function(){__go.apply(this,arguments);try
 document.addEventListener('DOMContentLoaded',hdr);
 setTimeout(hdr,60);setTimeout(hdr,700);setTimeout(hdr,2000);
 setInterval(function(){try{hdr()}catch(e){}},1500);
+
+/* ===== FIX1: native month/year pickers + pay chips ===== */
+var ARMO=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function salSync(){
+  var mon=document.getElementById('mon');if(!mon)return;
+  var v=String(mon.value||'').split('-');if(v.length<2)return;
+  var m=parseInt(v[1],10);
+  var bm=document.getElementById('salM'),by=document.getElementById('salY');
+  if(bm&&bm.textContent!==(ARMO[m-1]||''))bm.textContent=ARMO[m-1]||'';
+  if(by&&by.textContent!==v[0])by.textContent=v[0];
+}
+function salPick(which){
+  var mon=document.getElementById('mon');if(!mon)return;
+  var v=String(mon.value||'').split('-');
+  var curM=parseInt(v[1],10)||(new Date().getMonth()+1),curY=parseInt(v[0],10)||new Date().getFullYear();
+  var items=[],i;
+  if(which==='m'){items=ARMO.map(function(n){return {k:n}})}
+  else{for(i=-3;i<=1;i++)items.push({k:String(curY+i)})}
+  var anchor=document.getElementById(which==='m'?'salM':'salY');
+  if(!anchor)return;
+  PK.open(anchor,{items:items,cur:(which==='m'?(ARMO[curM-1]||''):String(curY)),shown:6,search:false,
+    onPick:function(it){
+      var mm=curM,yy=curY;
+      if(which==='m'){mm=ARMO.indexOf(it.k)+1;if(mm<1)mm=curM}else{yy=parseInt(it.k,10)||curY}
+      mon.value=yy+'-'+('0'+mm).slice(-2);
+      salSync();
+      try{sal()}catch(e){}
+    }});
+  PK.place();
+}
+function payChips(){
+  var pay=document.getElementById('pay');if(!pay||pay.__chips)return;pay.__chips=1;
+  var fld=pay.__fld||null;
+  var row=document.createElement('div');row.className='payrow';row.id='payRow';
+  var icons={};
+  icons['انستاباى']='<img src="'+LOGO_IP+'" alt="InstaPay">';
+  icons['ڤوداڤون كاش']='<img src="'+LOGO_VF+'" alt="Vodafone Cash">';
+  function sync(){Array.prototype.forEach.call(row.children,function(c){c.classList.toggle('on',c.getAttribute('data-v')===pay.value)})}
+  Array.prototype.forEach.call(pay.options,function(o){
+    if(String(o.value)==='')return;
+    var t=(o.textContent||'').trim();
+    var b=document.createElement('button');b.type='button';b.className='paych';b.setAttribute('data-v',t);
+    b.innerHTML=(icons[t]||'<span style="font-size:16px">💵</span>')+'<span>'+t+'</span>';
+    b.onclick=function(){
+      pay.value=(pay.value===o.value)?'':o.value;
+      try{pay.dispatchEvent(new Event('change',{bubbles:true}))}catch(e){}
+      sync();
+    };
+    row.appendChild(b);
+  });
+  pay.__sync=function(){sync()};
+  var ref=fld||pay;
+  ref.parentNode.insertBefore(row,ref.nextSibling);
+  if(fld)fld.style.display='none';
+  sync();
+}
+setTimeout(payChips,500);setTimeout(payChips,1600);setTimeout(payChips,3000);
+setInterval(function(){try{payChips();salSync()}catch(e){}},1500);
 
 </script>
 </body></html>
