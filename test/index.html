@@ -115,6 +115,17 @@ animation:splUp .55s ease both}
 <button id="camBtn" class="branch" style="display:none;border-color:var(--y);color:var(--y)" onclick="camsOpen()">الكاميرات</button>
 <button class="ghost" style="color:#ff5a4d;border-color:#ff5a4d;background:rgba(255,90,77,.12)" onclick="logout()">خروج</button>
 </div>
+
+<div id="s20" class="screen">
+<div class="hi" id="h20"></div>
+<div class="hband"><div class="c"><b id="hbW">-</b><span>شغل</span></div><div class="c"><b id="hbD">-</b><span>تسليم</span></div></div>
+<button class="hnew" onclick="hNew()">تسجيل شغل</button>
+<div class="hchips"><button onclick="mine(true)">سجلاتي</button><button onclick="tkOpen()">تذاكر الاستلام</button></div>
+<div class="hchips"><button onclick="partsOpen()">قطع غيار</button><button onclick="compatOpen()">التوافقات</button></div>
+<div class="htiles"><button onclick="chatOpen()">شات عام</button><button onclick="sal('s20')">تفاصيل المرتب</button></div>
+<div class="hcard" id="hRecent"><div class="hh"><span class="t">آخر التسجيلات</span><span class="b">الفرع</span><span class="d">التاريخ</span><span class="a">الكل</span></div><div id="hRecentRows"></div></div>
+<div class="hday" id="hDay"></div>
+</div>
 <div id="s18" class="screen">
 <div class="row" style="color:var(--m)">الكاميرات</div>
 <button class="branch" onclick="camGo('home')">البيت</button>
@@ -903,6 +914,39 @@ body::before{background:radial-gradient(circle at 24% 12%,rgba(247,195,49,.13),t
 .fld .fa{color:#7C878C;font-size:12px;transition:transform .15s}
 .fld.on .fa{transform:rotate(180deg);color:#F7C331}
 
+/* ===== staff home (native 2.58 arrangement) ===== */
+.hband{display:flex;height:74px;border-radius:16px;background:#1A1E21;border:1px solid #282E31;margin-top:12px;overflow:hidden}
+.hband .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.hband .c+.c{box-shadow:inset -1px 0 0 #232A2D}
+.hband .c b{color:#F7C331;font-size:22px;line-height:1}
+.hband .c span{color:#7C878C;font-size:12px}
+.hnew{width:100%;height:54px;margin-top:12px;border-radius:18px;background:#F7C331;color:#141613;font-size:17px;font-weight:800;border:0}
+.hchips{display:flex;gap:8px;margin-top:12px}
+.hchips+.hchips{margin-top:8px}
+.hchips button{flex:1;height:47px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;border-radius:14px;background:#1A1E21;border:1px solid #282E31;color:#E9EDEC;font-size:13.5px;font-family:inherit}
+.hchips button svg{width:18px;height:18px;color:#F7C331}
+.htiles{display:flex;gap:8px;margin-top:11px}
+.htiles button{flex:1;height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:16px;background:#1A1E21;border:1px solid #282E31;color:#E9EDEC;font-size:13.5px;font-family:inherit}
+.htiles button svg{width:24px;height:24px;color:#F7C331}
+.hcard{margin-top:12px;border-radius:16px;background:linear-gradient(180deg,#1B1F22,#15191B);border:1px solid #282E31;padding:6px 12px 0}
+.hcard .hh{display:flex;align-items:center;height:23px;gap:8px;font-size:9.6px;color:#7C878C}
+.hcard .hh .t{flex:1;font-size:12px;color:#E9EDEC}
+.hcard .hh .b{width:42px;text-align:center}
+.hcard .hh .d{width:82px;text-align:start}
+.hcard .hh .a{width:56px;text-align:start}
+.hcard .hr{display:flex;align-items:center;height:34px;gap:8px;font-size:10.5px}
+.hcard .hr+.hr{box-shadow:inset 0 1px 0 #232A2D}
+.hcard .hr .n{flex:1;color:#D3DADC;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hcard .hr .b{width:42px;text-align:center;color:#A9B3B7;font-size:10px}
+.hcard .hr .d{width:82px;text-align:start;color:#7E8A8F;font-size:10px}
+.hcard .hr .a{width:56px;text-align:start;color:#F7C331;font-weight:700;font-size:10.5px}
+.hday{margin-top:12px;display:flex;align-items:center;gap:10px;padding:13px;border-radius:16px;background:#1A1E21;border:1px solid #282E31;min-height:63px}
+.hday .sq{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(247,195,49,.14);color:#F7C331;font-size:17px}
+.hday .tx{flex:1}
+.hday .tx b{display:block;color:#E9EDEC;font-size:13.5px}
+.hday .tx span{color:#7C878C;font-size:11.5px}
+.hday button{height:32px;padding:0 14px;border-radius:12px;background:rgba(247,195,49,.14);border:1px solid #F7C331;color:#F7C331;font-size:12.5px;font-family:inherit}
+
 </style>
 <script>
 
@@ -1012,7 +1056,7 @@ function pkInit(){
   var sb=$('supBox');if(sb)sb.style.display='none';
   sup.addEventListener('click',function(){pkSups()})}
  document.addEventListener('change',function(e){if(e.target&&e.target.tagName==='SELECT')setTimeout(pkResync,0)});
- var g=window.go;if(typeof g==='function'&&!window.__pkGo){window.__pkGo=1;window.go=function(){var r=g.apply(null,arguments);setTimeout(pkResync,0);return r}}
+ var g=window.go;if(typeof g==='function'&&!window.__pkGo){window.__pkGo=1;window.go=function(s){if(s==='s2'&&(!U.own||location.hash==='#staffhome')&&!ALLOW_S2){var r=g.apply(null,['s20']);hLoad();return r}var r=g.apply(null,arguments);setTimeout(pkResync,0);if(s==='s20'){setTimeout(hLoad,0)}return r}}
 }
 function pkFaults(){var items=(window.FAULTS||[]).map(function(f){return {k:f,icon:ICONS[f]||ICONS['أخرى']||''}});
  PK.open($('flt'),{items:items,cur:($('flt').value||''),shown:6,moreLabel:'كل الأعطال',placeholder:'ابدأ أو اكتب...',
@@ -1023,6 +1067,40 @@ function pkSups(){var raw=window.SUPS||[],list=[];
  PK.open($('sup'),{items:items,cur:($('sup').value||''),shown:6,moreLabel:'كل الموردين',placeholder:'ابدأ أو اكتب...',
   onPick:function(it){$('sup').value=it.k}});PK.place()}
 setTimeout(pkInit,300);
+
+/* ===== staff home (native 2.58 arrangement) ===== */
+var ALLOW_S2=false, __go0=window.go;
+function hNew(){ALLOW_S2=true;__go0('s2');setTimeout(function(){ALLOW_S2=false},600)}
+function hLoad(){
+  var h=document.getElementById('h20');if(h)h.textContent=(document.getElementById('hello').textContent||'');
+  var box=document.getElementById('hRecentRows');
+  if(box)box.innerHTML='<div class="hr"><span class="n" style="color:#7C878C">جاري التحميل...</span></div>';
+  var day=(typeof today==='function')?today():new Date().toISOString().slice(0,10);
+  run('getMyEntries',[U.n,U.p,day],function(r){
+    if(!r||!r.ok){if(box)box.innerHTML='<div class="hr"><span class="n" style="color:#7C878C">حصلت مشكلة</span></div>';hDayCard();return}
+    var rows=r.rows||[],del=0;
+    rows.forEach(function(x){del+=(Number(String(x.del||'').replace(/,/g,''))||0)});
+    var bw=document.getElementById('hbW'),bd=document.getElementById('hbD');
+    if(bw)bw.textContent=arN(rows.length);if(bd)bd.textContent=arN(del);
+    var html=rows.slice().reverse().slice(0,5).map(function(x){
+      return '<div class="hr"><span class="n">'+esc(x.dev)+'</span><span class="b">'+esc(x.br||'')+'</span><span class="d">'+esc(fd(x.date))+'</span><span class="a">'+esc(String(x.del===''?'-':x.del))+'</span></div>'}).join('');
+    if(box)box.innerHTML=html||'<div class="hr"><span class="n" style="color:#7C878C">مفيش تسجيلات النهاردة</span></div>';
+    hDayCard();
+  },function(){if(box)box.innerHTML='<div class="hr"><span class="n" style="color:#7C878C">مشكلة في الاتصال</span></div>';hDayCard()});
+}
+function hDayCard(){
+  var d=document.getElementById('hDay');if(!d)return;
+  var open=null;
+  (U.brs||[]).forEach(function(b){var s=(window.SHC||{})[b];if(s&&s.r&&s.r.open)open={b:b,r:s.r}});
+  if(open){
+    var mins=Math.max(0,Math.round((Date.now()-new Date(String(open.r.start).replace(' ','T')).getTime())/60000));
+    var sub=mins<60?('شغالة بقالها '+arN(mins)+' دقيقة'):('شغالة بقالها '+arN(Math.floor(mins/60))+' ساعات و'+arN(mins%60)+' دقيقة');
+    d.innerHTML='<div class="sq">✓</div><div class="tx"><b>اليومية مفتوحة · '+esc(open.b)+'</b><span>'+sub+'</span></div><button onclick="endPreview()">إنهاء</button>';
+  }else{
+    d.innerHTML='<div class="sq">◦</div><div class="tx"><b>اليومية مقفولة</b><span>ابدأ يوميتك من هنا</span></div><button onclick="hNew()">بدء</button>';
+  }
+}
+setInterval(function(){if(U&&U.cur==='s20')hDayCard()},60000);
 
 </script>
 </body></html>
