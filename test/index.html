@@ -945,7 +945,10 @@ body::before{background:radial-gradient(circle at 24% 12%,rgba(247,195,49,.13),t
 .hday .tx{flex:1}
 .hday .tx b{display:block;color:#E9EDEC;font-size:13.5px}
 .hday .tx span{color:#7C878C;font-size:11.5px}
-.hday button{height:32px;padding:0 14px;border-radius:12px;background:rgba(247,195,49,.14);border:1px solid #F7C331;color:#F7C331;font-size:12.5px;font-family:inherit}
+.hday{height:63px;box-sizing:border-box}
+.hday .tx b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hday .tx span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.hday button{flex:0 0 auto!important;width:auto!important;min-width:0!important;height:32px!important;padding:0 14px!important;border-radius:12px!important;background:rgba(247,195,49,.14)!important;border:1px solid #F7C331!important;color:#F7C331!important;font-size:12.5px!important;font-family:inherit;box-shadow:none!important}
 body:has(#s20.on) .logo{width:58px;margin:4px auto 2px}
 #s20{margin:0 -2px}
 .hday .tx{min-width:0}
