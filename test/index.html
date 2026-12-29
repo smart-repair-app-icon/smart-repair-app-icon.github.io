@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261226c"><meta name="ver" content="V6.05-test">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261226c"><meta name="ver" content="V6.06-test">
 <script>(function(){try{var m=document.querySelector('meta[name=build]').content;function chk(){fetch(location.pathname+'?c='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="build" content="([^"]+)"/);if(x&&x[1]!==m&&sessionStorage.getItem('smart_rl')!==x[1]){sessionStorage.setItem('smart_rl',x[1]);location.replace(location.pathname+'?v='+x[1]+'&t='+Date.now())}}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});window.addEventListener('pageshow',function(e){if(e.persisted)chk()});window.addEventListener('focus',chk);document.addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.id='bld';d.textContent=document.querySelector('meta[name=ver]').content;d.style.cssText='display:block;margin:18px 0 0;text-align:center;font-size:14px;color:#c8d0cc;opacity:.9;direction:rtl';document.body.style.paddingBottom='calc(env(safe-area-inset-bottom,0px) + 80px)';document.body.appendChild(d)})}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>SMART</title>
@@ -161,9 +161,9 @@ animation:splUp .55s ease both}
 </div>
 <div id="s5" class="screen">
 <div class="hdt"><span class="tag" id="brTag5"></span></div>
-<div class="row" style="color:var(--m);margin:18px 0 4px">وقت الفتح <span id="openT"></span></div>
-<button id="b5" onclick="startDay()">بدء اليومية</button>
-<button class="ghost" style="border-color:var(--y);color:var(--y)" onclick="sal('s5')">تفاصيل المرتب</button>
+<div class="dopen"><div class="pinchip">📍</div><div class="dopn" id="openT"></div><div class="dhint">لازم تكون جوه الفرع عشان تسجل</div></div>
+<div class="dinfo"><div class="di"><span>الوقت</span><b id="dOpen">-</b></div><div class="dv"></div><div class="di"><span>الفرع</span><b id="dBr">-</b></div><div class="dv"></div><div class="di"><span>الموظف</span><b id="dEmp">-</b></div></div><button id="b5" onclick="startDay()">بدء اليومية</button>
+<button class="ghost" onclick="sal('s5')">تفاصيل المرتب</button>
 <div class="err" id="e5"></div>
 </div>
 <div id="s6" class="screen">
@@ -1100,6 +1100,19 @@ body:has(#s1.on) .logo{display:block!important;width:140px;margin:2px auto 4px}
 #hdT.chip #hdTx{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:4px 12px;color:#F7C331!important}
 #hdT.field #hdTx{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:6px 16px;color:#E9EDEC!important}
 
+/* ===== S5SKIN: open-day screen from screenDay ===== */
+#s5 .dopen{margin-top:16px;padding:22px 12px 20px;border-radius:34px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);text-align:center}
+#s5 .pinchip{width:46px;height:46px;margin:0 auto;border-radius:12px;background:rgba(246,194,48,.12);border:1px solid rgba(246,194,48,.4);color:#F7C331;font-size:20px;display:flex;align-items:center;justify-content:center;line-height:1}
+#s5 .dopn{margin-top:12px;font-size:17px;font-weight:700;color:#E9EDEC;text-align:center;min-height:22px}
+#s5 .dhint{margin-top:6px;font-size:12px;color:#7C878C;text-align:center}
+#s5 .dinfo{margin-top:14px;padding:0 16px;border-radius:34px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18)}
+#s5 .di{display:flex;align-items:center;justify-content:space-between;padding:12px 0;font-size:13px;color:#7C878C}
+#s5 .di b{font-size:15px;color:#E9EDEC;font-weight:700}
+#s5 .dv{height:1px;background:rgba(255,255,255,.08)}
+#s5 #b5{height:auto!important;margin-top:18px!important;padding:15px 12px!important;border-radius:17px!important;background:linear-gradient(180deg,#FFDD6E,#F0B71F)!important;border:1px solid rgba(255,255,255,.3)!important;color:#191C1B!important;font-size:18px!important;font-weight:700!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)!important;line-height:1.2}
+#s5>.ghost{height:auto!important;margin-top:12px!important;padding:15px 12px!important;border-radius:18px!important;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.05))!important;border:1px solid rgba(255,255,255,.18)!important;color:#F7C331!important;font-size:15px!important;font-weight:400!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)!important}
+#s5 .err{margin-top:16px!important;font-size:16px!important}
+
 </style>
 <script>
 
@@ -1435,6 +1448,17 @@ function fcards(){
 }
 setTimeout(fcards,300);setTimeout(fcards,1500);setTimeout(fcards,3500);
 setInterval(function(){try{fcards()}catch(e){}},2000);
+
+/* ===== S5SKIN: fill the info rows from the session and the open line ===== */
+function s5sync(){
+  try{
+    var o=document.getElementById('openT'),d=document.getElementById('dOpen');
+    if(o&&d&&d.textContent!==o.textContent)d.textContent=o.textContent||'-';
+    var b=document.getElementById('dBr');if(b&&window.U&&U.br&&b.textContent!==U.br)b.textContent=U.br;
+    var e=document.getElementById('dEmp');if(e&&window.U&&U.n&&e.textContent!==U.n)e.textContent=U.n;
+  }catch(e){}
+}
+setTimeout(s5sync,600);setInterval(function(){try{s5sync()}catch(e){}},1500);
 
 </script>
 </body></html>
