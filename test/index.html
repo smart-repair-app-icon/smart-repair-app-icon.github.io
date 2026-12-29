@@ -946,6 +946,12 @@ body::before{background:radial-gradient(circle at 24% 12%,rgba(247,195,49,.13),t
 .hday .tx b{display:block;color:#E9EDEC;font-size:13.5px}
 .hday .tx span{color:#7C878C;font-size:11.5px}
 .hday button{height:32px;padding:0 14px;border-radius:12px;background:rgba(247,195,49,.14);border:1px solid #F7C331;color:#F7C331;font-size:12.5px;font-family:inherit}
+body:has(#s20.on) .logo{width:58px;margin:4px auto 2px}
+#s20{margin:0 -2px}
+.hday .tx{min-width:0}
+.hday button{flex:0 0 auto;white-space:nowrap}
+.hcard .hr.empty{justify-content:center;color:#7C878C;font-size:10.5px}
+
 
 </style>
 <script>
@@ -1081,10 +1087,10 @@ function hLoad(){
     var rows=r.rows||[],del=0;
     rows.forEach(function(x){del+=(Number(String(x.del||'').replace(/,/g,''))||0)});
     var bw=document.getElementById('hbW'),bd=document.getElementById('hbD');
-    if(bw)bw.textContent=arN(rows.length);if(bd)bd.textContent=arN(del);
+    if(bw)bw.textContent=String(rows.length);if(bd)bd.textContent=String(del);
     var html=rows.slice().reverse().slice(0,5).map(function(x){
       return '<div class="hr"><span class="n">'+esc(x.dev)+'</span><span class="b">'+esc(x.br||'')+'</span><span class="d">'+esc(fd(x.date))+'</span><span class="a">'+esc(String(x.del===''?'-':x.del))+'</span></div>'}).join('');
-    if(box)box.innerHTML=html||'<div class="hr"><span class="n" style="color:#7C878C">مفيش تسجيلات النهاردة</span></div>';
+    if(box)box.innerHTML=html||'<div class="hr empty">مفيش تسجيلات النهاردة</div>';
     hDayCard();
   },function(){if(box)box.innerHTML='<div class="hr"><span class="n" style="color:#7C878C">مشكلة في الاتصال</span></div>';hDayCard()});
 }
