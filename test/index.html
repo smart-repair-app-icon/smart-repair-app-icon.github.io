@@ -1128,6 +1128,7 @@ setTimeout(pkInit,300);
 var ALLOW_S2=false, __go0=window.go;
 function hNew(){ALLOW_S2=true;__go0('s2');setTimeout(function(){ALLOW_S2=false},600)}
 function hLoad(){
+  try{hHi()}catch(e){}
   var h=document.getElementById('h20');if(h)h.textContent=(window.__hiLine||'');
   var box=document.getElementById('hRecentRows');
   var day=(typeof today==='function')?today():new Date().toISOString().slice(0,10);
