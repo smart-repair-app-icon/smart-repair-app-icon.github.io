@@ -895,6 +895,7 @@ body::before{background:radial-gradient(circle at 24% 12%,rgba(247,195,49,.13),t
 .pk .none{height:58px;display:flex;align-items:center;justify-content:center;color:#7C878C;font-size:13px}
 .fld{display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;min-height:48px;padding:0 14px;border-radius:18px;background:#1A1E21;color:#E9EDEC;border:1px solid #262B2F;font-size:15px;font-family:inherit;text-align:right;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .fld.on{background:rgba(255,255,255,.086);border:1.5px solid #F7C331}
+.cb input.on,#sup.on{border-color:#F7C331!important;border-width:1.5px!important;background:rgba(255,255,255,.086)!important;box-shadow:none!important}
 .fld .fv{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#E9EDEC}
 .fld .fv.empty{color:#7C878C}
 .fld .fi{width:26px;height:22px;flex:0 0 26px;display:flex;align-items:center;justify-content:center;color:#F7C331}
@@ -913,7 +914,7 @@ var PK={el:null,fld:null,items:[],shown:6,onPick:null,cur:'',search:false,moreLa
  build:function(){if(PK.el)return PK.el;var d=document.createElement('div');d.className='pk';
   d.innerHTML='<div class="arw"><svg viewBox="0 0 18 10" fill="none"><path d="M1,10 L9,1 L17,10 Z" fill="#171B1E" stroke="#2A3034" stroke-width="1"/></svg></div>'+
    '<div class="srch"><input type="text" placeholder="ابدأ أو اكتب..."><svg class="mg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L20 20"/></svg></div>'+
-   '<div class="rows"></div>';
+   '<div class="rows"></div><div class="more" style="display:none"></div>';
   document.body.appendChild(d);
   d.querySelector('.srch input').addEventListener('input',function(e){PK.q=e.target.value;PK.paint()});
   PK.el=d;return d},
@@ -932,14 +933,16 @@ var PK={el:null,fld:null,items:[],shown:6,onPick:null,cur:'',search:false,moreLa
       '<span class="ic">'+(it.icon||'')+'</span><span class="lb">'+esc(it.k)+'</span>'+
       '<span class="ck">'+(sel?'✓':'')+'</span></div>'}).join('');
   if(!list.length)html='<div class="none">مفيش نتيجة</div>';
-  if(list.length>lim&&PK.moreLabel)html+='<div class="more">'+esc(PK.moreLabel)+' ('+arN(list.length)+')</div>';
   box.innerHTML=html;
+  var mEl=d.querySelector('.more');
+  if(mEl){var showMore=(list.length>lim&&PK.moreLabel&&!PK.expanded);
+    mEl.style.display=showMore?'flex':'none';
+    mEl.textContent=showMore?(PK.moreLabel+' ('+arN(list.length)+')'):'';
+    mEl.onclick=function(){PK.expanded=true;PK.paint();PK.place()}}
   Array.prototype.forEach.call(box.querySelectorAll('.rw'),function(r){
     r.addEventListener('click',function(){var k=r.getAttribute('data-k'),it=null;
       for(var i=0;i<PK.items.length;i++)if(String(PK.items[i].k)===k){it=PK.items[i];break}
       var cb=PK.onPick;PK.hardClose();if(cb&&it)cb(it)})});
-  var m=box.querySelector('.more');
-  if(m)m.addEventListener('click',function(){PK.expanded=true;PK.paint();PK.place()});
   PK.fit()},
  fit:function(){var d=PK.el;if(!d)return;var box=d.querySelector('.rows');
   var vv=window.visualViewport?window.visualViewport.height:window.innerHeight;
@@ -947,7 +950,8 @@ var PK={el:null,fld:null,items:[],shown:6,onPick:null,cur:'',search:false,moreLa
   var below=vv-r.bottom-24, above=r.top-24;
   var avail=below>=140?below:(above>=140?above:320);
   PK.above=(below<140&&above>below);
-  var searchH=PK.search?54:0, moreH=(PK.items.length>PK.shown&&!PK.expanded&&PK.moreLabel)?50:0;
+  var mEl=d.querySelector('.more');
+  var searchH=PK.search?54:0, moreH=(mEl&&mEl.style.display!=='none')?50:0;
   var rowsFit=Math.max(1,Math.floor((avail-searchH-moreH-16)/48));
   var capH=rowsFit*48;
   box.style.maxHeight=Math.min(box.scrollHeight||9999,capH)+'px';
