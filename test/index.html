@@ -974,11 +974,7 @@ function pkSelect(sel,opts){if(!sel||sel.__pk)return;sel.__pk=1;opts=opts||{};
  f.innerHTML='<span class="fi"></span><span class="fv"></span><span class="fa">▾</span>';
  if(sel.style.flex){f.style.flex=sel.style.flex;f.style.width=sel.style.width||'auto';f.style.minWidth=sel.style.minWidth||'0'}
  sel.parentNode.insertBefore(f,sel.nextSibling);
- var wasHidden=(sel.style.display==='none');
  sel.style.display='none';sel.__fld=f;
- if(wasHidden)f.style.display='none';
- var mo=new MutationObserver(function(){f.style.display=(sel.style.display==='none')?'none':''});
- mo.observe(sel,{attributes:true,attributeFilter:['style']});
  function sync(){var o=sel.options[sel.selectedIndex],t=o?(o.textContent||'').trim():'';
   var fv=f.querySelector('.fv');fv.textContent=t||(opts.placeholder||'اختار');
   fv.className='fv'+(t&&sel.value?'':' empty');
@@ -993,7 +989,9 @@ function pkSelect(sel,opts){if(!sel||sel.__pk)return;sel.__pk=1;opts=opts||{};
   PK.place()});
  return f}
 function pkPayIcon(v){if(v==='انستاباى')return '<img src="'+LOGO_IP+'" alt="">';if(v==='ڤوداڤون كاش')return '<img src="'+LOGO_VF+'" alt="">';return '<span style="font-size:17px">💵</span>'}
-function pkResync(){['pay','pvm','eF','eS','eY','sMode','sM','pB','pT','shPay'].forEach(function(id){var s=document.getElementById(id);if(s&&s.__sync)s.__sync()})}
+function pkResync(){['pay','pvm','eF','eS','eY','sMode','sM','pB','pT','shPay'].forEach(function(id){var s=document.getElementById(id);if(s&&s.__sync)s.__sync()});
+ var sm=document.getElementById('sM'),sm2=document.getElementById('sMode');
+ if(sm&&sm.__fld&&sm2)sm.__fld.style.display=(sm2.value==='m')?'':'none'}
 function pkInit(){
  var pay=$('pay');if(pay&&!pay.__pk)pkSelect(pay,{placeholder:'اختار طريقة الدفع',search:false,shown:3,icons:pkPayIcon});
  [['pvm',{search:false,shown:6}],['eF',{}],['eS',{}],['eY',{}],['sMode',{search:false,shown:3}],['sM',{search:false,shown:6}],['pB',{}],['pT',{}],['shPay',{search:false,shown:3}]].forEach(function(x){var s=$(x[0]);if(s&&!s.__pk)pkSelect(s,x[1])});
