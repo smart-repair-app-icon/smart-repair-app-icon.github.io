@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261226c"><meta name="ver" content="V6.16-test">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261226c"><meta name="ver" content="V6.17-test">
 <script>(function(){try{var m=document.querySelector('meta[name=build]').content;function chk(){fetch(location.pathname+'?c='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="build" content="([^"]+)"/);if(x&&x[1]!==m&&sessionStorage.getItem('smart_rl')!==x[1]){sessionStorage.setItem('smart_rl',x[1]);location.replace(location.pathname+'?v='+x[1]+'&t='+Date.now())}}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});window.addEventListener('pageshow',function(e){if(e.persisted)chk()});window.addEventListener('focus',chk);document.addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.id='bld';d.textContent=document.querySelector('meta[name=ver]').content;d.style.cssText='display:block;margin:18px 0 0;text-align:center;font-size:14px;color:#c8d0cc;opacity:.9;direction:rtl';document.body.style.paddingBottom='calc(env(safe-area-inset-bottom,0px) + 80px)';document.body.appendChild(d)})}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>SMART</title>
@@ -123,8 +123,8 @@ animation:splUp .55s ease both}
 <div class="hband"><div class="c"><span>شغل</span><b id="hbW">-</b></div><div class="c"><span>تسليم</span><b id="hbD">-</b></div></div>
 <button class="hnew" onclick="hNew()"><span class="pl">+</span>تسجيل شغل</button>
 <div class="hchips"><button onclick="mine(true)">سجلاتي</button><button onclick="tkOpen()">تذاكر الاستلام</button></div>
-<div class="hchips"><button onclick="partsOpen()">قطع غيار</button><button onclick="compatOpen()">التوافقات</button></div>
-<div class="htiles"><button onclick="chatOpen()">شات عام</button><button onclick="sal('s20')">تفاصيل المرتب</button></div>
+<div class="hchips" id="hChips2"><button onclick="partsOpen()">قطع غيار</button><button class="hcompat" onclick="compatOpen()">التوافقات</button></div>
+<div class="htiles"><button onclick="compatOpen()">التوافقات</button><button onclick="chatOpen()">شات عام</button><button onclick="sal('s20')">تفاصيل المرتب</button><button class="hown" onclick="supAcc()">الموردين</button><button class="hown" onclick="openOwner()">لوحة المالك</button></div>
 <div class="hcard"><div class="hh"><span class="t">آخر التسجيلات</span><span class="b">الفرع</span><span class="d">التاريخ</span><span class="a">الكل ‹</span></div><div id="hRecentRows"></div></div>
 <div class="hday" id="hDay"></div>
 </div>
@@ -979,7 +979,7 @@ body:has(#s20.on) .logo{display:none}
 .hchips button{flex:1;height:47px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;border-radius:14px;background:#191D20!important;border:1px solid #262B2F!important;color:#E9EDEC!important;font-size:12.5px;font-family:inherit;box-shadow:none!important}
 .hchips button svg{width:18px;height:18px;color:#C9A94E}
 .htiles{display:flex;gap:6px;margin-top:11px}
-.htiles button{flex:1;height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-radius:16px;background:#191D20!important;border:1px solid #262B2F!important;color:#E9EDEC!important;font-size:11px;font-family:inherit;box-shadow:none!important}
+.htiles button{flex:1;height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-radius:13px;background:#1A1E21!important;border:1px solid #282E31!important;color:#A9B3B7!important;font-size:10.5px;font-weight:700;font-family:inherit;box-shadow:none!important;padding:0}
 .htiles button svg{width:19px;height:19px;color:#C9A94E}
 .hcard{margin-top:12px;border-radius:16px;background:linear-gradient(180deg,#1B1F22,#15191B);border:1px solid #282E31;padding:6px 12px 0}
 .hcard .hh{display:flex;align-items:center;height:23px;gap:8px}
@@ -1434,8 +1434,9 @@ function pkSups(){var raw=window.SUPS||[],list=[];
 setTimeout(pkInit,300);
 
 /* ===== chip and tile icons from the native drawables ===== */
-var TICPATH2={"list": ["M4 6.5h16M4 12h16M4 17.5h10"], "ticket": ["M3.2 8.6a2 2 0 0 1 2-2h13.6a2 2 0 0 1 2 2v1.6a1.9 1.9 0 0 0 0 3.8v1.6a2 2 0 0 1-2 2H5.2a2 2 0 0 1-2-2v-1.6a1.9 1.9 0 0 0 0-3.8z", "M12 8.2v7.6"], "chip": ["M9.2,6.6 H14.8 A2.6,2.6 0 0 1 17.4,9.2 V14.8 A2.6,2.6 0 0 1 14.8,17.4 H9.2 A2.6,2.6 0 0 1 6.6,14.8 V9.2 A2.6,2.6 0 0 1 9.2,6.6 Z", "M9.8 3.2v3.4M14.2 3.2v3.4M9.8 17.4v3.4M14.2 17.4v3.4M3.2 9.8h3.4M3.2 14.2h3.4M17.4 9.8h3.4M17.4 14.2h3.4"], "link": ["M5.1,12 A4.1,4.1 0 1 0 13.3,12 A4.1,4.1 0 1 0 5.1,12 Z", "M10.7,12 A4.1,4.1 0 1 0 18.9,12 A4.1,4.1 0 1 0 10.7,12 Z"], "chat": ["M20.4 12.1c0 3.9-3.8 7-8.4 7-1 0-1.9-.13-2.8-.37L4.6 20.8l1.2-3.3a6.6 6.6 0 0 1-2.2-5.4c0-3.9 3.8-7 8.4-7s8.4 3.1 8.4 7z"], "note": ["M6.4,4.2 H17.6 A3,3 0 0 1 20.6,7.2 V16.8 A3,3 0 0 1 17.6,19.8 H6.4 A3,3 0 0 1 3.4,16.8 V7.2 A3,3 0 0 1 6.4,4.2 Z", "M3.4 9.6h17.2M9.2 9.6v10.2"]};
-var HICON=[['سجلاتي','list'],['تذاكر الاستلام','ticket'],['قطع غيار','chip'],['التوافقات','link'],['شات عام','chat'],['تفاصيل المرتب','note']];
+var TICPATH2={"list": ["M4 6.5h16M4 12h16M4 17.5h10"], "ticket": ["M3.2 8.6a2 2 0 0 1 2-2h13.6a2 2 0 0 1 2 2v1.6a1.9 1.9 0 0 0 0 3.8v1.6a2 2 0 0 1-2 2H5.2a2 2 0 0 1-2-2v-1.6a1.9 1.9 0 0 0 0-3.8z", "M12 8.2v7.6"], "chip": ["M9.2,6.6 H14.8 A2.6,2.6 0 0 1 17.4,9.2 V14.8 A2.6,2.6 0 0 1 14.8,17.4 H9.2 A2.6,2.6 0 0 1 6.6,14.8 V9.2 A2.6,2.6 0 0 1 9.2,6.6 Z", "M9.8 3.2v3.4M14.2 3.2v3.4M9.8 17.4v3.4M14.2 17.4v3.4M3.2 9.8h3.4M3.2 14.2h3.4M17.4 9.8h3.4M17.4 14.2h3.4"], "link": ["M5.1,12 A4.1,4.1 0 1 0 13.3,12 A4.1,4.1 0 1 0 5.1,12 Z", "M10.7,12 A4.1,4.1 0 1 0 18.9,12 A4.1,4.1 0 1 0 10.7,12 Z"], "chat": ["M20.4 12.1c0 3.9-3.8 7-8.4 7-1 0-1.9-.13-2.8-.37L4.6 20.8l1.2-3.3a6.6 6.6 0 0 1-2.2-5.4c0-3.9 3.8-7 8.4-7s8.4 3.1 8.4 7z"], "truck": ["M2.8 7.4h9.6v9H2.8z","M12.4 10.6h4.4l3 3v2.8h-7.4z","M4.9,18.2 A1.7,1.7 0 1 0 8.3,18.2 A1.7,1.7 0 1 0 4.9,18.2 Z","M14.7,18.2 A1.7,1.7 0 1 0 18.1,18.2 A1.7,1.7 0 1 0 14.7,18.2 Z"], "shield": ["M12 3.4l7 2.6v5.5c0 4.1-2.9 7.3-7 8.4-4.1-1.1-7-4.3-7-8.4V6z","M9.2 11.9l2 2 3.6-3.9"], "note": ["M6.4,4.2 H17.6 A3,3 0 0 1 20.6,7.2 V16.8 A3,3 0 0 1 17.6,19.8 H6.4 A3,3 0 0 1 3.4,16.8 V7.2 A3,3 0 0 1 6.4,4.2 Z", "M3.4 9.6h17.2M9.2 9.6v10.2"]};
+var HICON=[['سجلاتي','list'],['تذاكر الاستلام','ticket'],['قطع غيار','chip'],['التوافقات','link'],['شات عام','chat'],['تفاصيل المرتب','note'],['الموردين','truck'],['لوحة المالك','shield']];
+function hOwnView(){var own=false;try{own=!!(window.U&&U.own)}catch(e){}Array.prototype.forEach.call(document.querySelectorAll('#s20 .hown'),function(b){b.style.display=own?'':'none'});var c=document.querySelector('#s20 .hcompat');if(c)c.style.display=own?'none':''}
 function hStaffView(){
   if(location.hash.indexOf('staffview')<0)return;
   Array.prototype.forEach.call(document.querySelectorAll('#s20 .htiles button'),function(b){
@@ -1451,8 +1452,8 @@ function hIcons(){
     b.insertAdjacentHTML('afterbegin','<span class="bi">'+tSvg(TICPATH2[key])+'</span>');
   });
 }
-setTimeout(function(){hIcons();hStaffView()},400);
-setInterval(function(){try{if(window.U&&U.cur==='s20'){hIcons();hStaffView()}}catch(e){}},1500);
+setTimeout(function(){hIcons();hOwnView();hStaffView()},400);
+setInterval(function(){try{if(window.U&&U.cur==='s20'){hIcons();hOwnView();hStaffView()}}catch(e){}},1500);
 
 /* ===== bottom tab bar ===== */
 var TABS=[['home','الرئيسية'],['entry','تسجيل'],['tickets','التذاكر'],['chat','الشات'],['more','المزيد']];
