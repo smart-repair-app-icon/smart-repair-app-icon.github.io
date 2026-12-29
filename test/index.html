@@ -985,7 +985,9 @@ function pkSelect(sel,opts){if(!sel||sel.__pk)return;sel.__pk=1;opts=opts||{};
   f.querySelector('.fi').innerHTML=opts.icons?(opts.icons(sel.value)||''):(opts.icon||'')}
  sel.__sync=sync;sync();
  f.addEventListener('click',function(){
-  var items=Array.prototype.map.call(sel.options,function(o){return {k:(o.textContent||'').trim(),icon:opts.icons?opts.icons(o.value):opts.icon}});
+  var opts2=Array.prototype.filter.call(sel.options,function(o){return String(o.value)!==''});
+  var src=(opts2.length?opts2:Array.prototype.slice.call(sel.options));
+  var items=src.map(function(o){return {k:(o.textContent||'').trim(),icon:opts.icons?opts.icons(o.value):opts.icon}});
   var curO=sel.options[sel.selectedIndex];
   PK.open(f,{items:items,cur:curO?(curO.textContent||'').trim():'',shown:opts.shown||6,moreLabel:opts.moreLabel||'',search:opts.search!==false,placeholder:opts.placeholder,
    onPick:function(it){var idx=-1;Array.prototype.forEach.call(sel.options,function(o,i){if((o.textContent||'').trim()===it.k&&idx<0)idx=i});
