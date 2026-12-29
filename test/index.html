@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261226c"><meta name="ver" content="V6.08-test">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261226c"><meta name="ver" content="V6.09-test">
 <script>(function(){try{var m=document.querySelector('meta[name=build]').content;function chk(){fetch(location.pathname+'?c='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="build" content="([^"]+)"/);if(x&&x[1]!==m&&sessionStorage.getItem('smart_rl')!==x[1]){sessionStorage.setItem('smart_rl',x[1]);location.replace(location.pathname+'?v='+x[1]+'&t='+Date.now())}}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});window.addEventListener('pageshow',function(e){if(e.persisted)chk()});window.addEventListener('focus',chk);document.addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.id='bld';d.textContent=document.querySelector('meta[name=ver]').content;d.style.cssText='display:block;margin:18px 0 0;text-align:center;font-size:14px;color:#c8d0cc;opacity:.9;direction:rtl';document.body.style.paddingBottom='calc(env(safe-area-inset-bottom,0px) + 80px)';document.body.appendChild(d)})}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>SMART</title>
@@ -1135,6 +1135,24 @@ body:has(#s1.on) .logo{display:block!important;width:140px;margin:2px auto 4px}
 #s17 #tkList .tkrb{background:rgba(53,199,106,.16);border:1px solid rgba(53,199,106,.5);color:#35C76A;border-radius:11px;padding:1px 8px;font-size:11px;font-weight:700}
 #s17 .err{margin-top:14px!important;font-size:15px!important}
 
+/* ===== S16SKIN: new ticket from screenTkAdd ===== */
+#s16 .fcard{margin-top:12px;padding:10px 16px 6px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);box-sizing:border-box}
+#s16 .fcard label{display:block;margin:0!important;padding:0;font-size:12px!important;color:#7C878C!important;font-weight:400!important;line-height:1.3}
+#s16 .fcard input{width:100%!important;height:auto!important;min-height:0!important;box-sizing:border-box;margin:0!important;padding:4px 0 8px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;font-size:17px!important;font-weight:700!important;color:#E9EDEC!important;line-height:1.35}
+#s16 .fcard input::placeholder{color:#7C878C!important;font-weight:400!important}
+#s16 .fcard .cb{position:static}
+#s16 .fcard .chv{display:none!important}
+#s16 .tkc{margin-top:16px;padding:14px 16px;border-radius:17px;background:linear-gradient(180deg,#1E2326,#171B1D);border:1px solid #2C3236;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+#s16 .tkc .tkch{display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:700;color:#F7C331;margin-bottom:8px}
+#s16 .tkc .tkr{display:block;padding:8px 0;border-top:1px solid rgba(255,255,255,.07)}
+#s16 .tkc .tkr:first-of-type{border-top:0}
+#s16 .tkc .tkrc{display:block;font-size:12px;color:#7C878C;margin-bottom:2px}
+#s16 .tkc .tkr input{width:100%!important;height:auto!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;font-size:17px!important;font-weight:700!important;color:#E9EDEC!important}
+#s16 #t16Save{height:auto!important;margin-top:22px!important;padding:15px 12px!important;border-radius:17px!important;background:linear-gradient(180deg,#FFDD6E,#F0B71F)!important;border:1px solid rgba(255,255,255,.3)!important;color:#191C1B!important;font-size:18px!important;font-weight:700!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)!important;line-height:1.2}
+#s16 .cnt{margin-top:12px;font-size:13px;color:#7C878C;text-align:center}
+#s16 .err{margin-top:14px!important;font-size:15px!important}
+#s17 #e17.mut{color:#7C878C!important}
+
 </style>
 <script>
 
@@ -1481,6 +1499,30 @@ function s5sync(){
   }catch(e){}
 }
 setTimeout(s5sync,600);setInterval(function(){try{s5sync()}catch(e){}},1500);
+
+/* ===== S16SKIN: field cards on the ticket form + muted empty-tickets line ===== */
+function fcards16(){
+  var sc=document.getElementById('s16');if(!sc)return;
+  ['t16Dev','t16Flt','t16Oth','t16Price'].forEach(function(id){
+    var inp=document.getElementById(id);if(!inp||inp.__fc)return;
+    var root=inp,p=inp.parentNode;
+    while(p&&p!==sc&&p.parentNode!==sc)p=p.parentNode;
+    if(p&&p!==sc)root=p;
+    var prev=root.previousElementSibling;
+    if(!prev||prev.tagName!=='LABEL')return;
+    var w=document.createElement('div');w.className='fcard';
+    root.parentNode.insertBefore(w,prev);
+    w.appendChild(prev);w.appendChild(root);
+    inp.__fc=1;
+  });
+}
+function tkMuted(){
+  var e=document.getElementById('e17');if(!e)return;
+  var t=(e.textContent||'').trim();
+  if(t.indexOf('مفيش')===0)e.classList.add('mut');else e.classList.remove('mut');
+}
+setTimeout(fcards16,700);setTimeout(fcards16,2000);
+setInterval(function(){try{fcards16();tkMuted()}catch(e){}},1500);
 
 </script>
 </body></html>
