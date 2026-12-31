@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261226c"><meta name="ver" content="V6.34">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261226c"><meta name="ver" content="V6.35">
 <script>(function(){try{var m=document.querySelector('meta[name=build]').content;function chk(){fetch(location.pathname+'?c='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var x=t.match(/name="build" content="([^"]+)"/);if(x&&x[1]!==m&&sessionStorage.getItem('smart_rl')!==x[1]){sessionStorage.setItem('smart_rl',x[1]);location.replace(location.pathname+'?v='+x[1]+'&t='+Date.now())}}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});window.addEventListener('pageshow',function(e){if(e.persisted)chk()});window.addEventListener('focus',chk);document.addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.id='bld';d.textContent=document.querySelector('meta[name=ver]').content;d.style.cssText='display:block;margin:18px 0 0;text-align:center;font-size:14px;color:#c8d0cc;opacity:.9;direction:rtl';document.body.style.paddingBottom='calc(env(safe-area-inset-bottom,0px) + 80px)';document.body.appendChild(d)})}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>SMART</title>
@@ -109,7 +109,6 @@ animation:splUp .55s ease both}
 <button id="partsBtn" class="branch" onclick="partsOpen()">قطع غيار</button><button id="compatBtn" class="branch" onclick="compatOpen()">التوافقات</button><button class="branch" onclick="allEnt()">التسجيلات</button><button id="chatBtn" class="branch" style="border-color:var(--y);color:var(--y)" onclick="chatOpen()">شات عام <span id="chatBadge" style="display:none;background:#ff3b30;color:#fff;border-radius:12px;padding:2px 9px;font-size:14px;margin-right:6px"></span></button>
 <button id="ownerBtn" class="branch" style="display:none;border-color:var(--y);color:var(--y)">فتح شيت الحسابات (المالك)</button>
 <button id="pushBtn" class="branch" style="display:none;border-color:#6aa8ff;color:#6aa8ff" onclick="pushOn()">تفعيل إشعارات SMART</button>
-<button id="alBtn" class="branch" onclick="alertsOpen()">التنبيهات</button>
 <button id="apprBtn" class="branch" style="display:none;border-color:#35c76a;color:#35c76a" onclick="apprOpen()">اعتماد الحضور <span id="apprBadge" style="display:none;background:#ff3b30;color:#fff;border-radius:12px;padding:2px 9px;font-size:14px;margin-right:6px"></span></button>
 <button id="ownBtn" class="branch" style="display:none;border-color:var(--y);color:var(--y)" onclick="openOwner()">لوحة المالك</button>
 <button id="supBtn" class="branch" style="display:none;border-color:var(--y);color:var(--y)" onclick="supAcc()">حساب الموردين</button>
@@ -161,6 +160,7 @@ animation:splUp .55s ease both}
 <button class="lkBack" onclick="go('s2')">→ رجوع</button></div>
 </div>
 <div id="s24" class="screen"><div class="psHead"><button class="psBack" onclick="go('s2')">→ رجوع</button></div><div class="psTag">التنبيهات</div><div class="psSub" id="alSub">اختار اللي عايز يوصلك تنبيه بيه</div><div id="alBody"></div><div class="psFoot">لو التنبيه مش واصل، اتأكد من إعدادات الإشعارات في التليفون</div><div class="err" id="alErr"></div></div>
+<div id="s25" class="screen"><div class="moHead"><button class="moBack" onclick="__go0('s20')"><svg width="11" height="18" viewBox="0 0 11 18"><path d="M2 2 L9 9 L2 16" fill="none" stroke="#F7C331" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="moTitle">المزيد</div></div><div class="moCard"><div class="moRow" onclick="alertsOpen()"><svg class="moIco" viewBox="0 0 24 24" fill="none" stroke="#F7C331" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><div class="moTxt">التنبيهات</div><svg class="moChev" viewBox="0 0 8 14"><path d="M7 1 L1 7 L7 13" fill="none" stroke="#F7C331" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="moSep"></div><div class="moRow" onclick="moreMenu()"><svg class="moIco" viewBox="0 0 24 24" fill="none" stroke="#F7C331" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg><div class="moTxt">القائمة</div><svg class="moChev" viewBox="0 0 8 14"><path d="M7 1 L1 7 L7 13" fill="none" stroke="#F7C331" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="moSep"></div><div class="moRow" onclick="logout()"><svg class="moIco" viewBox="0 0 24 24" fill="none" stroke="#E05A5A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 8l-4 4 4 4"/><path d="M6 12h9"/></svg><div class="moTxt moRed">خروج</div></div></div></div>
 <div id="s3" class="screen">
 <div class="hdt"><span class="tag" id="brTag"></span></div>
 <div class="ok" id="okMsg" style="display:none">تم التسجيل ✓</div>
@@ -1342,7 +1342,7 @@ body:has(#s1.on) .logo{display:block!important;width:140px;margin:2px auto 4px}
 #s3 .fcard .fld .fv,#s16 .fcard .fld .fv{font-size:17px!important;font-weight:700!important}
 
 
-/* ===== HOME 1:1 native (V6.34) ===== */
+/* ===== HOME 1:1 native (V6.35) ===== */
 body:has(#s20.on) #bellBtn,body:has(#s20.on) #hd,body:has(#s20.on) #snd{display:none!important}
 #s20{padding:0 24px;box-sizing:border-box}
 #s20 .hchips button{display:flex!important;margin:0!important}
@@ -1377,7 +1377,7 @@ body:has(#s20.on) #bellBtn,body:has(#s20.on) #hd,body:has(#s20.on) #snd{display:
 .hpend .lbl{flex:1;color:#A9B3B7;font-weight:700}
 .hpend .br{color:#F7C331;font-weight:700}
 .hpend .cv{color:#8A959A;font-size:10px}
-/* ===== router + locked (V6.34) ===== */
+/* ===== router + locked (V6.35) ===== */
 #s21 .rtTop{display:flex;justify-content:flex-end;margin-top:6px}
 #s21 .rtGhost{height:46px!important;padding:0 14px!important;border-radius:14px!important;background:transparent!important;border:1px solid #F7C331!important;color:#F7C331!important;font-size:13px!important;font-weight:700;font-family:inherit;box-shadow:none!important;width:auto!important}
 #s21 .rtAddr{text-align:center;color:#7C878C;font-size:13px;margin:8px 0 10px;direction:ltr}
@@ -1418,6 +1418,20 @@ body:has(#pvs.on) #tabbar,body:has(#pvs.on) #snd,body:has(#pvs.on) #bellBtn,body
 #s21 .rtBack{height:38px!important;padding:0 14px!important;border-radius:19px!important;background:#1A1E21!important;border:1px solid #282E31!important;color:#F7C331!important;font-size:13px!important;font-weight:700;font-family:inherit;box-shadow:none!important;width:auto!important}
 #s21 .rtTitle{flex:1;text-align:center;color:#E9EDEC;font-size:19px;font-weight:700}
 #s22 .lkBack{width:100%;height:46px;border-radius:14px;background:#1A1E21!important;border:1px solid #282E31!important;color:#F7C331!important;font-size:15px;font-weight:700;font-family:inherit;box-shadow:none!important}
+
+/* ===== more screen (native 2.59) ===== */
+#s25{padding:0}
+.moHead{position:relative;height:46px;margin:17px 20px 0}
+.moTitle{font-size:18px;font-weight:700;color:#E9EDEC;text-align:center;line-height:46px}
+.moBack{position:absolute;top:0;right:-6px;width:42px;height:46px;border-radius:50%;background:#191D20!important;border:1px solid #262B2F!important;box-shadow:none!important;display:flex;align-items:center;justify-content:center;padding:0}
+.moCard{margin:35px 20px 0;background:#191D20;border:1px solid #2C3236;border-radius:14px;overflow:hidden}
+.moRow{display:flex;align-items:center;gap:12px;height:55px;padding:0 16px;cursor:pointer}
+.moRow:active{background:#1E2326}
+.moTxt{flex:1;font-size:18px;font-weight:600;color:#E9EDEC}
+.moRed{color:#E05A5A}
+.moIco{width:18px;height:18px;flex:0 0 auto}
+.moChev{width:8px;height:14px;flex:0 0 auto}
+.moSep{height:1px;background:#262B2F}
 </style>
 <script>
 
@@ -1577,13 +1591,14 @@ function tabBuild(){
     btn.addEventListener('click',function(){tabGo(btn.getAttribute('data-t'))});
   });
 }
+function moreMenu(){ALLOW_S2=true;__go0('s2')}
 function tabGo(t){
   try{
     if(t==='home'){__go0('s20');hHi();hLoad();tabMark('home');return}
     if(t==='entry'){ALLOW_S2=true;__go0('s2');tabMark('entry');return}
     if(t==='tickets'){tkOpen();tabMark('tickets');return}
     if(t==='chat'){chatOpen();tabMark('chat');return}
-    if(t==='more'){ALLOW_S2=true;__go0('s2');tabMark('more');return}
+    if(t==='more'){__go0('s25');tabMark('more');return}
   }catch(e){}
 }
 function tabMark(t){
@@ -1597,7 +1612,7 @@ function tabShow(){
   var on=!!(window.U&&U.n&&U.cur!=='s1');
   b.classList.toggle('on',on);
   if(!on)return;
-  var map={s20:'home',s2:'more',s3:'entry',s15:'chat',s16:'tickets',s17:'tickets'};
+  var map={s20:'home',s2:'more',s25:'more',s3:'entry',s15:'chat',s16:'tickets',s17:'tickets'};
   tabMark(map[U.cur]||'');
 }
 setTimeout(tabShow,600);
@@ -1808,7 +1823,7 @@ setTimeout(fcards16,700);setTimeout(fcards16,2000);
 setInterval(function(){try{fcards16();tkMuted()}catch(e){}},1500);
 
 
-/* ===== router screen (V6.34) ===== */
+/* ===== router screen (V6.35) ===== */
 var RT_IPS=['192.168.1.1','192.168.0.1','192.168.1.254','192.168.100.1','192.168.8.1','10.0.0.1'];
 function rtRender(){
   var box=document.getElementById('rtPicks'); if(!box||box.__r)return; box.__r=1;
